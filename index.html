@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coach examens : civi US et traduction</title>
+<meta name="claude:search" content="Application de révision pour deux examens universitaires : civilisation américaine du New Deal à Trump et traduction appliquée français-anglais. On y suit un programme jour par jour jusqu'à l'examen, on lit des fiches, on s'entraîne avec des cartes mémoire, des QCM corrigés et des phrases à traduire avec un relecteur automatique. Ressemble à une appli de flashcards type Anki combinée à un planning de révisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1024);--ink:light-dark(#0e1730,#eef1fa);--mut:light-dark(#545f7c,#a3aecb);--blue:light-dark(#1a3d9e,#7b9cff);--deep:light-dark(#14327f,#0f1f57);--red:#e0303f;--line:light-dark(#e3e6ef,#222e55);--card:light-dark(#f5f6fa,#121a38);--ok:light-dark(#127a42,#5fd394);--ko:light-dark(#c01f30,#ff7b88);--title:"Archivo","Libre Franklin",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--title);line-height:1.05;margin:0 0 .45em;font-stretch:78%}
+h1{font-size:clamp(40px,7vw,68px);font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,40px);font-weight:900}
+h3{font-size:21px;font-weight:800;font-stretch:85%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;box-shadow:0 1px 0 #ffffff1f}
+.navw{display:flex;align-items:center;gap:18px}
+.logo{font-family:var(--title);font-weight:900;font-stretch:75%;font-size:22px;flex:none;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff}
+nav{display:flex;gap:2px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+nav a{flex:none;color:#dfe6ff;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:#fff;background:#ffffff14}
+nav a[aria-current]{background:#fff;color:var(--deep)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";display:block;height:14px;background:repeating-linear-gradient(90deg,var(--red) 0 40px,#fff 40px 80px)}
+.heroin{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;padding:34px 20px 30px}
+.kick{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;background:#ffffff1a;padding:6px 12px;border-radius:999px;margin:0 0 16px}
+.kick b{background:var(--red);border-radius:999px;padding:1px 8px}
+.hero p.lead{color:#d8e1ff;max-width:52ch;font-size:17px;margin:0 0 22px}
+.count{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.big{font-family:var(--title);font-stretch:70%;font-size:clamp(84px,13vw,136px);font-weight:900;line-height:.82;color:#fff}
+.count b{font-size:19px}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dots i{width:28px;height:8px;border-radius:4px;background:#ffffff33}
+.dots i.on{background:var(--red)}
+.dots i.cur{background:#fff}
+.date{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px;color:#d8e1ff;font-size:15px}
+.date input{background:#ffffff14;color:#fff;border-color:#ffffff40;color-scheme:dark}
+.art svg{width:100%;height:auto;max-height:420px;display:block}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+textarea{width:100%;min-height:120px;resize:vertical;line-height:1.5}
+button{font:inherit;font-weight:700;padding:10px 20px;min-height:44px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:light-dark(#fff,#0a1024);cursor:pointer;transition:transform .12s,background .12s}
+button:hover{transform:translateY(-1px)}
+button.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+button.red{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.55;cursor:default;transform:none}
+main{padding:34px 0 70px}
+section[hidden]{display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.box{background:var(--card);border-radius:16px;padding:20px}
+.mut{color:var(--mut)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.head p{margin:0;max-width:60ch}
+.mission{display:grid;grid-template-columns:190px minmax(0,1fr);border-radius:18px;overflow:hidden;border:1.5px solid var(--line);margin:0 0 40px;background:var(--bg)}
+.mission .tag{background:var(--red);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.mission .tag b{font-family:var(--title);font-stretch:70%;font-size:58px;line-height:.9;font-weight:900}
+.mission .body{padding:22px 24px}
+.mission ul{margin:.3em 0 1em;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
+.mission li{background:var(--card);border-radius:10px;padding:10px 12px;font-size:15px}
+.mission li b{display:block;font-size:12px;color:var(--blue);text-transform:none;letter-spacing:0}
+.tline{list-style:none;margin:0;padding:0;position:relative}
+.tline::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:3px;background:var(--line);border-radius:2px}
+.day{position:relative;padding:0 0 22px 52px}
+.day::before{content:attr(data-n);position:absolute;left:0;top:0;width:33px;height:33px;border-radius:50%;background:var(--bg);border:3px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:14px}
+.day.now::before{background:var(--red);border-color:var(--red);color:#fff}
+.day.done::before{content:"✓";background:var(--blue);color:light-dark(#fff,#0a1024)}
+.day .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;background:var(--card);border-radius:14px;padding:14px 18px}
+.day.now .in{background:color-mix(in srgb,var(--red) 9%,var(--bg));box-shadow:inset 0 0 0 2px var(--red)}
+.day .when{font-size:13px;font-weight:700;color:var(--mut);text-transform:capitalize}
+.day h3{margin:2px 0 6px}
+.day ul{margin:0;padding-left:1.1em;font-size:15px;color:var(--mut)}
+.day.done .in{opacity:.65}
+.day label{display:flex;gap:8px;align-items:center;font-weight:600;font-size:15px;cursor:pointer;align-self:start}
+.day input{width:22px;height:22px;min-height:0;accent-color:var(--blue)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 10px}
+.kpi div{border-left:4px solid var(--blue);padding-left:12px}
+.kpi div+div{border-color:var(--red)}
+.kpi b{font-family:var(--title);font-stretch:72%;font-size:44px;font-weight:900;line-height:1;display:block}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:5px}
+.kpi div+div .bar i{background:var(--red)}
+.tabs{display:inline-flex;gap:4px;flex-wrap:wrap;margin:0 0 22px;background:var(--card);padding:5px;border-radius:999px}
+.tabs button{background:transparent;color:var(--ink);border-color:transparent;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px}
+.fiche{border-radius:18px;background:var(--card);padding:22px 22px 18px;position:relative;overflow:hidden}
+.fiche .fh{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.fiche .num{font-family:var(--title);font-stretch:68%;font-weight:900;font-size:54px;line-height:.8;color:var(--blue);flex:none}
+.fiche.tr .num{color:var(--red)}
+.fiche h3{margin:0}
+.fiche .yr{font-size:13px;font-weight:700;color:var(--mut)}
+.fiche ul{padding-left:1.1em;margin:.2em 0}
+.fiche li{margin:.4em 0;font-size:15.5px}
+.fiche li::marker{color:var(--red)}
+.fiche q{font-style:italic;color:var(--blue)}
+.tl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;font-size:15px}
+.tl b{color:var(--red);white-space:nowrap;padding:7px 0;border-bottom:1px solid var(--line)}
+.tl span{padding:7px 0;border-bottom:1px solid var(--line)}
+.flash{max-width:740px;margin:0 auto}
+.card{min-height:280px;border-radius:22px;background:var(--deep);color:#fff;padding:34px 28px 44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;cursor:pointer;text-align:center;position:relative;overflow:hidden;box-shadow:0 18px 40px -22px #14327f99}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(90deg,var(--red) 0 30px,#fff 30px 60px)}
+.card .q{font-family:var(--title);font-stretch:80%;font-size:clamp(26px,4vw,38px);font-weight:900;line-height:1.1}
+.card .a{font-size:19px;background:#fff;color:#0e1730;border-radius:12px;padding:12px 16px;max-width:560px}
+.card small{opacity:.8;font-size:13px;font-weight:600}
+.card .chip{background:#ffffff1f;padding:4px 12px;border-radius:999px}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opts button{text-align:left;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-weight:500;border-radius:14px;padding:13px 16px}
+.opts button:hover:not(:disabled){border-color:var(--blue)}
+.opts button.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opts button.bad{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 14%,var(--bg))}
+.qprog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0 18px}
+.qprog i{display:block;height:100%;background:var(--red)}
+.expl{padding:14px 16px;border-radius:12px;background:var(--card);border-left:5px solid var(--red)}
+.score{text-align:center;padding:30px 20px}
+.score b{font-family:var(--title);font-stretch:70%;font-size:96px;font-weight:900;line-height:.9;color:var(--blue);display:block}
+.fr{font-size:20px;font-weight:600;padding:20px 22px;background:var(--card);border-radius:16px;border-left:6px solid var(--blue);margin:12px 0}
+.model{padding:16px;border-radius:14px;background:color-mix(in srgb,var(--ok) 10%,var(--bg));border:1.5px solid var(--ok)}
+.lint{margin:10px 0 18px;padding:0;list-style:none}
+.lint li{padding:10px 14px;border-radius:10px;margin:6px 0;background:color-mix(in srgb,var(--ko) 11%,var(--bg));border-left:4px solid var(--ko)}
+.lint li.fine{background:color-mix(in srgb,var(--ok) 12%,var(--bg));border-color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 11px;border-radius:99px;background:var(--red);color:#fff}
+.pill.b{background:var(--blue);color:light-dark(#fff,#0a1024)}
+.trap{background:var(--card);border-radius:16px;padding:18px 20px;border-top:5px solid var(--red)}
+.trap h3{font-size:19px}
+.trap .m{font-family:var(--title);font-stretch:70%;font-weight:900;color:var(--red);font-size:30px;float:right;line-height:1;margin-left:8px}
+.trap.civ{border-color:var(--blue);grid-column:1/-1}
+footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px}
+@media(max-width:820px){.heroin{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:420px;margin:0 auto}.mission{grid-template-columns:minmax(0,1fr)}.mission .tag{flex-direction:row;align-items:center}.logo span{display:none}}
+@media(max-width:600px){.day .in{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}button:hover{transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+ <div class="wrap navw">
+  <span class="logo"><i></i><span>Coach exam</span></span>
+  <nav id="nav">
+   <a href="#accueil">Programme</a><a href="#fiches">Fiches</a><a href="#cartes">Cartes mémoire</a><a href="#qcm">QCM</a><a href="#traduire">Traduire</a><a href="#pieges">Pièges à -4</a>
+  </nav>
+ </div>
+</header>
+<div class="hero" id="hero">
+ <div class="wrap heroin">
+  <div>
+   <p class="kick"><b>Civi US</b> + <b>Traduction</b> appliquée</p>
+   <h1>Cap sur l'examen.</h1>
+   <p class="lead">Deux cours, un seul plan : fiches, cartes mémoire, QCM corrigés et phrases à traduire avec relecture automatique. Ta progression reste dans ce navigateur.</p>
+   <div class="count"><div class="big" id="dleft">5</div><div><b id="dlabel">jours avant l'examen</b><br><span id="dsub"></span><div class="dots" id="dots"></div></div></div>
+   <label class="date">Date de l'examen <input type="date" id="exdate"></label>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 440 340">
+    <defs><clipPath id="cc"><circle cx="215" cy="175" r="148"/></clipPath>
+     <path id="st" d="M0,-10 L2.9,-4 9.5,-3.1 4.7,1.5 5.9,8.1 0,5 -5.9,8.1 -4.7,1.5 -9.5,-3.1 -2.9,-4Z"/></defs>
+    <g clip-path="url(#cc)">
+     <rect x="60" y="20" width="320" height="320" fill="#fff"/>
+     <g fill="#e0303f"><rect x="60" y="27" width="320" height="23"/><rect x="60" y="73" width="320" height="23"/><rect x="60" y="119" width="320" height="23"/><rect x="60" y="165" width="320" height="23"/><rect x="60" y="211" width="320" height="23"/><rect x="60" y="257" width="320" height="23"/><rect x="60" y="303" width="320" height="23"/></g>
+     <rect x="60" y="20" width="150" height="120" fill="#0d2463"/>
+     <g fill="#fff"><use href="#st" x="95" y="55"/><use href="#st" x="135" y="55"/><use href="#st" x="175" y="55"/><use href="#st" x="115" y="85"/><use href="#st" x="155" y="85"/><use href="#st" x="95" y="115"/><use href="#st" x="135" y="115"/><use href="#st" x="175" y="115"/></g>
+     <g fill="#0d2463">
+      <rect x="40" y="262" width="360" height="90"/>
+      <rect x="78" y="244" width="274" height="22"/>
+      <polygon points="168,246 215,220 262,246"/>
+      <rect x="160" y="196" width="110" height="28"/>
+      <rect x="168" y="160" width="94" height="40"/>
+      <path d="M163,164 Q163,96 215,90 Q267,96 267,164 Z"/>
+      <rect x="207" y="66" width="16" height="28"/>
+      <circle cx="215" cy="66" r="9"/>
+      <rect x="213" y="44" width="4" height="16"/>
+     </g>
+     <g fill="#fff" opacity=".3"><rect x="176" y="166" width="5" height="30"/><rect x="190" y="166" width="5" height="30"/><rect x="204" y="166" width="5" height="30"/><rect x="221" y="166" width="5" height="30"/><rect x="235" y="166" width="5" height="30"/><rect x="249" y="166" width="5" height="30"/>
+      <rect x="96" y="270" width="6" height="40"/><rect x="118" y="270" width="6" height="40"/><rect x="140" y="270" width="6" height="40"/><rect x="284" y="270" width="6" height="40"/><rect x="306" y="270" width="6" height="40"/><rect x="328" y="270" width="6" height="40"/></g>
+    </g>
+    <circle cx="215" cy="175" r="148" fill="none" stroke="#fff" stroke-width="7"/>
+    <g fill="#fff"><use href="#st" transform="translate(40 60) scale(1.3)"/><use href="#st" transform="translate(395 250) scale(1.1)"/><use href="#st" transform="translate(30 300) scale(.8)"/></g>
+    <g transform="translate(300 18)"><rect width="128" height="56" rx="14" fill="#fff"/><polygon points="22,54 40,54 18,72" fill="#fff"/><text x="64" y="37" text-anchor="middle" font-family="Archivo,Arial Narrow,sans-serif" font-weight="900" font-size="25" fill="#e0303f">FR → EN</text></g>
+    <g transform="translate(12 220)"><rect width="122" height="40" rx="10" fill="#e0303f"/><text x="61" y="27" text-anchor="middle" font-family="Archivo,Arial Narrow,sans-serif" font-weight="900" font-size="19" fill="#fff">1929 → 2026</text></g>
+   </svg>
+  </div>
+ </div>
+</div>
+
+<main class="wrap">
+
+<section id="v-accueil">
+ <div class="mission" id="mission"></div>
+ <div class="head"><h2>Ton programme jour par jour</h2><p class="mut">Chaque jour mélange civi, traduction et un QCM. Coche une étape quand elle est faite.</p></div>
+ <ol class="tline" id="days"></ol>
+ <h2 style="margin-top:34px">Où tu en es</h2>
+ <div class="grid">
+  <div class="box"><h3>Cartes maîtrisées</h3><div id="st-cards"></div></div>
+  <div class="box"><h3>QCM réussis</h3><div id="st-qcm"></div></div>
+  <div class="box"><h3>Format de l'examen de traduction</h3>
+   <p>QCM de 10 questions sur 5 points, certaines à justifier, et un texte à traduire sur 15 (communiqué, page d'entreprise, article de presse ou code de conduite). Sans outil numérique. Examen blanc : 1 heure. Le contrôle terminal compte pour 60 % de la note.</p>
+   <p class="mut">La copie part de 100 points-fautes ; chaque point perdu vaut 0,2 sur 20.</p>
+  </div>
+ </div>
+ <p style="margin-top:20px"><button class="alt" id="reset">Remettre ma progression à zéro</button> <span id="resetmsg" class="mut"></span></p>
+</section>
+
+<section id="v-fiches" hidden>
+ <h2>Fiches de révision</h2>
+ <div class="tabs" id="ftabs"></div>
+ <div id="fbody"></div>
+</section>
+
+<section id="v-cartes" hidden>
+ <h2>Cartes mémoire</h2>
+ <p class="mut">Clique sur la carte (ou Espace) pour voir la réponse, puis dis-toi honnêtement si tu savais. Les cartes ratées reviennent plus souvent.</p>
+ <div class="row" style="margin-bottom:16px">
+  <select id="cdeck" aria-label="Paquet de cartes"></select>
+  <span class="mut" id="cinfo"></span>
+ </div>
+ <div class="flash">
+  <div class="card" id="card" tabindex="0" role="button" aria-label="Retourner la carte"></div>
+  <div class="row" style="justify-content:center;margin-top:14px">
+   <button class="red" id="cno">Je ne savais pas</button><button id="cyes">Je savais</button>
+  </div>
+ </div>
+</section>
+
+<section id="v-qcm" hidden>
+ <h2>QCM d'entraînement</h2>
+ <div class="row" style="margin-bottom:16px">
+  <select id="qset" aria-label="Choix du QCM"></select>
+  <button id="qstart">Lancer 10 questions</button>
+ </div>
+ <div id="qbody" class="flash"></div>
+</section>
+
+<section id="v-traduire" hidden>
+ <h2>Traduire et se relire</h2>
+ <p class="mut">Traduis la phrase, puis clique sur « Relire ». Le relecteur repère les pièges du cours (espaces avant %, informations, since + durée, thanks to…), puis tu compares avec la traduction modèle.</p>
+ <div class="row" style="margin-bottom:14px">
+  <select id="tset" aria-label="Thème des phrases"></select>
+  <span class="mut" id="tinfo"></span>
+ </div>
+ <div id="tbody" class="flash"></div>
+</section>
+
+<section id="v-pieges" hidden>
+ <h2>Les pièges qui coûtent le plus</h2>
+ <div class="grid" id="pbody"></div>
+</section>
+
+</main>
+<footer class="wrap mut">Contenu tiré de tes deux cours : « American Civilization, from the New Deal to Trump's return » (leçons 1 à 12) et « Traduction appliquée » (séances 2 à 12, lexique des TD, examen blanc Campanile).</footer>
+
+<script>
+{
+/* ---------- DONNÉES : CIVILISATION ---------- */
+const L=[
+{id:1,t:"The New Deal",y:"1929-1937",k:[
+"Hoover (Rep., 1928) : rugged individualism, limited government, refuses direct federal aid to individuals.",
+"Causes of the Great Depression : Wall Street Crash (Black Tuesday, Oct. 29, 1929) + credit, overproduction, farm crisis, lack of regulation. Financial → economic → social crisis.",
+"Consequences : ~9,000 banks failed (1930-33), 25% unemployment (1933), Hoovervilles, Dust Bowl (Okies).",
+"Hoover's limited action : Hawley-Smoot Tariff (1930, made things worse), Emergency Committee for Employment (1931), RFC (1932, loans to banks and big companies).",
+"FDR (Dem.) wins 1932 in a landslide : fireside chats, the 3 Rs (Relief, Recovery, Reform), Keynesian inspiration. <q>Liberty means greater security for the average man.</q>",
+"First 100 Days (1933) : Emergency Banking Relief Act, AAA, FERA, CCC, NIRA/NRA, PWA, Glass-Steagall (FDIC), 21st Amendment ends Prohibition. Then SEC (1934).",
+"Second New Deal (1935) : Wagner Act (unions), Social Security Act, Wealth Tax Act → birth of the welfare state. New Deal coalition, modern presidency.",
+"Clash with the Supreme Court : Schechter v. US (1935) kills NIRA ; Court-packing plan (1937) fails ; <q>the switch in time that saved nine</q>."],
+d:[["Oct. 29, 1929","Black Tuesday"],["1930","Hawley-Smoot Tariff"],["1932","RFC ; FDR elected"],["March 1933","FDR takes office, 100 Days"],["June 1933","NIRA, Glass-Steagall"],["1935","Wagner Act, Social Security Act"],["1937","Court-packing plan"]]},
+{id:2,t:"World War II",y:"1935-1945",k:[
+"Isolationism : Washington's Farewell Address (1796), Senate refuses the League of Nations (1920).",
+"Neutrality Acts 1935, 1936, 1937 (arms embargo, no loans) ; 1937 <q>cash and carry</q> : pay cash, carry goods yourself (favours Britain and France).",
+"Quarantine Speech (Oct. 1937) : war is a contagion. Rearmament : Vinson Act (1938), Two-Ocean Navy Act (1940).",
+"Away from neutrality : Neutrality Act of 1939, first peacetime draft (1940), Lend-Lease (March 1941) : the US as <q>arsenal of democracy</q>. Opposition : America First Committee (Lindbergh).",
+"FDR breaks the two-term tradition (1940). Four Freedoms (Jan. 1941) : speech, worship, from want, from fear.",
+"Pearl Harbor (Dec. 7, 1941) : 2,403 killed. War declared Dec. 8 ; Germany and Italy declare war Dec. 11.",
+"3 phases : defeats then Midway (June 1942) ; counter-offensive (Guadalcanal, Torch) ; D-Day (June 6, 1944), island hopping. Truman : Hiroshima (Aug. 6) and Nagasaki (Aug. 9, 1945). Manhattan Project (Oppenheimer).",
+"Home front : full employment ends the Depression, Rosie the Riveter, <q>Double Victory</q>. Dark side : EO 9066 (1942), 110,000 Japanese Americans interned ; Korematsu v. US (1944) upholds it.",
+"Legacy : US hegemony, UN (1945), Bretton Woods (1944 : dollar, IMF, World Bank). FDR elected 4 times."],
+d:[["1935-1937","Neutrality Acts"],["Oct. 1937","Quarantine Speech"],["Sept. 1940","First peacetime draft"],["Jan. 1941","Four Freedoms"],["March 1941","Lend-Lease"],["Dec. 7, 1941","Pearl Harbor"],["Feb. 19, 1942","EO 9066"],["June 1942","Midway"],["June 6, 1944","D-Day"],["July 1944","Bretton Woods"],["Aug. 6 & 9, 1945","Hiroshima, Nagasaki"]]},
+{id:3,t:"The Cold War, part 1 : Truman",y:"1945-1953",k:[
+"Return to peace : GI Bill (1944), Fair Deal, desegregation of the army (EO 9981, July 1948).",
+"Clashes with a Republican Congress (1946) : Taft-Hartley Act (1947) limits unions, passed over Truman's veto ; ~200 vetoes. 22nd Amendment (1947, ratified 1951) : two terms max.",
+"1948 : surprise victory over Dewey (<q>Dewey Defeats Truman</q>). Fair Deal 1949-53 : minimum wage 75 cents, Housing Act (1949) ; no national health insurance.",
+"Wildavsky's <q>two presidencies</q> theory (1966) : weak at home, strong abroad.",
+"Yalta (Feb. 1945), UN (San Francisco 1945), Potsdam (July 1945). Churchill's <q>Iron Curtain</q> speech, Fulton, March 1946.",
+"Truman Doctrine (March 12, 1947) and containment (George Kennan) : economic pillar = Marshall Plan (~$13 bn) ; military pillar = NATO (April 4, 1949), ANZUS (1951), SEATO (1954).",
+"Korean War (1950-53) : sent troops as a <q>police action</q> without a declaration of war ; MacArthur fired (1951) ; armistice on the 38th parallel (July 1953).",
+"Imperial Presidency (Schlesinger, 1973) : National Security Act (1947) creates NSC, DoD, CIA. Limit : Youngstown v. Sawyer (1952, steel seizure)."],
+d:[["1946","Iron Curtain speech ; Republicans win Congress"],["March 12, 1947","Truman Doctrine"],["1947","Taft-Hartley ; National Security Act"],["July 1948","EO 9981"],["April 4, 1949","NATO"],["June 25, 1950","Korean War begins"],["1952","Youngstown v. Sawyer"],["July 1953","Korean armistice"]]},
+{id:4,t:"The Cold War, part 2 : Eisenhower",y:"1953-1961",k:[
+"Red Scare : Loyalty Security Program (EO 9835, 1947), HUAC and the Hollywood Ten (1947).",
+"McCarthyism : Wheeling speech (Feb. 9, 1950, list of 205 communists), McCarran Internal Security Act (1950, over Truman's veto), EO 10450 (1953, Lavender Scare), Communist Control Act (1954).",
+"Fall of McCarthy : Army-McCarthy hearings, Edward R. Murrow ; censured by the Senate (Dec. 1954). Yates v. US (1957). Paradox : restricting freedom to defend freedom.",
+"1952 election : TV ads (<q>I like Ike</q>), 55% of the vote. First Republican president in 20 years.",
+"<q>The Affluent Society</q> (Galbraith, 1958) : baby boom, white collars outnumber blue collars (1956), suburbs ; but exclusion (Harrington, The Other America, 1962) and conformity.",
+"Progressive conservatism / modern Republicanism : extends the New Deal (HEW 1953, minimum wage $1 in 1956, Federal-Aid Highway Act 1956). <q>End of ideology</q> (Bell), <q>Vital Center</q> (Schlesinger).",
+"Foreign policy : Korean armistice, domino theory in Vietnam, CIA coups (Iran 1953, Guatemala 1954), brinkmanship (Dulles), Suez (1956), Sputnik (Oct. 4, 1957) → NDEA and NASA (1958).",
+"A <q>reluctant president</q> : opposes the Bricker Amendment, silent on Brown (1954) but sends troops to Little Rock (1957), divided government from 1955, chief of staff."],
+d:[["Feb. 9, 1950","Wheeling speech"],["1953","EO 10450 ; Stalin dies"],["1954","Brown ; Guatemala ; McCarthy censured"],["1956","Suez ; Highway Act ; reelection"],["Oct. 4, 1957","Sputnik"],["1958","NASA, NDEA"]]},
+{id:5,t:"The 1960s, part I : JFK and LBJ",y:"1961-1969",k:[
+"1960 election : first televised debate (Kennedy vs Nixon), won by ~112,000 votes. <q>New Frontier</q>. First Catholic, youngest elected president (43).",
+"JFK at home : tax cuts, minimum wage $1.25, but social programs blocked by the conservative coalition ; Appalachian Commission (1963).",
+"JFK abroad : Bay of Pigs (April 1961), Berlin Wall (Aug. 1961), Cuban Missile Crisis (Oct. 1962), <q>Ich bin ein Berliner</q> (June 1963), Peace Corps, Moon goal.",
+"Assassinated in Dallas, Nov. 22, 1963 (Oswald, Warren Commission). LBJ takes over.",
+"Great Society speech (May 1964) : cities, countryside, classrooms. War on Poverty (Jan. 1964). Landslide over Goldwater (1964), but the Deep South starts voting Republican.",
+"Great Society laws : Civil Rights Act and Economic Opportunity Act (1964) ; Voting Rights Act, Medicare & Medicaid, ESEA, NEA/NEH, Immigration Act ending quotas, HUD (1965). Poverty 19% → 11%.",
+"Vietnam : Maddox incident, Gulf of Tonkin Resolution (Aug. 7, 1964) = blank check, escalation to 536,000 soldiers, Tet Offensive (Jan. 1968) ; LBJ won't run again (March 1968)."],
+d:[["Sept. 1960","First TV debate"],["April 1961","Bay of Pigs"],["Aug. 1961","Berlin Wall"],["Oct. 1962","Cuban Missile Crisis"],["Nov. 22, 1963","JFK assassinated"],["Aug. 7, 1964","Gulf of Tonkin Resolution"],["1965","Medicare, Medicaid"],["Jan. 1968","Tet Offensive"]]},
+{id:6,t:"The 1960s, part II : the Rights Revolution",y:"1954-1969",k:[
+"Background : 13th (1865), 14th (1868), 15th (1870) Amendments ; Jim Crow laws ; Plessy v. Ferguson (1896) <q>separate but equal</q> ; Great Migration ; 1 million Black soldiers in WW2.",
+"Organisations : NAACP (1909), National Urban League (1910), CORE (1942), SCLC (1957, MLK).",
+"Brown v. Board of Education (1954) : segregated schools <q>inherently unequal</q> ; Brown II (1955) <q>with all deliberate speed</q>.",
+"Montgomery bus boycott (1955-56, Rosa Parks, 381 days), Little Rock Nine (1957, 101st Airborne), Civil Rights Act of 1957, sit-ins (Greensboro 1960), Freedom Rides (1961).",
+"Violence : James Meredith (1962), Wallace at the University of Alabama, Medgar Evers and Birmingham church bombing (1963). March on Washington, Aug. 28, 1963, <q>I Have a Dream</q>.",
+"Johnson : Civil Rights Act (July 2, 1964, public accommodations, employment), Freedom Summer, Selma and <q>Bloody Sunday</q> (March 7, 1965), Voting Rights Act (Aug. 1965, bans literacy tests), EO 11246 (affirmative action).",
+"Radicalisation : riots (Watts 1965, Detroit 1967), Black Panthers (1966), MLK killed (April 4, 1968).",
+"Other movements : New Left, SDS, Free Speech Movement (Berkeley 1964) ; NOW (1966), Friedan (1963), Roe v. Wade (1973) ; Stonewall (1969) ; César Chávez ; AIM (1968). Counter-culture, Woodstock."],
+d:[["1896","Plessy v. Ferguson"],["1954","Brown v. Board"],["1955","Montgomery bus boycott"],["1957","Little Rock"],["Aug. 28, 1963","March on Washington"],["July 2, 1964","Civil Rights Act"],["March 7, 1965","Bloody Sunday"],["Aug. 1965","Voting Rights Act"],["April 4, 1968","MLK assassinated"],["June 1969","Stonewall"]]},
+{id:7,t:"Nixon and Watergate",y:"1969-1974",k:[
+"1968 : Nixon 43.4% vs Humphrey 42.7% vs Wallace 13.5%. <q>Law and order</q>, the <q>silent majority</q> ; end of the New Deal coalition ; divided government.",
+"Vietnam : first escalation (secret bombing of Cambodia 1969, invasion 1970, Kent State), then Vietnamization. Pentagon Papers (Ellsberg, 1971) ; NYT v. US (June 30, 1971) protects the press. Paris Peace Accords (Jan. 1973), fall of Saigon (1975). 58,000 dead.",
+"Reelected in 1972 : 49 states vs McGovern.",
+"Economy : stagflation, first trade deficit (1971) ; Aug. 1971 : 10% tariff, wage-price freeze, end of dollar-gold convertibility (end of Bretton Woods). Oil shock 1973.",
+"Domestic policy : continuity (EPA 1970, Social Security indexed) + conservatism (New Federalism, anti-busing, conservative judges). Roe v. Wade (1973).",
+"Administrative presidency : Domestic Council, OMB (1970), 300+ executive orders, impoundment of funds.",
+"Checks and balances react : War Powers Resolution (1973, 48 hours / 60 days, over his veto), US v. Nixon (1974, tapes), Train v. City of New York (1975).",
+"Watergate : break-in (June 1972), Woodward and Bernstein, Deep Throat, Ervin Committee, tapes revealed (July 1973), Saturday Night Massacre (Oct. 1973), resignation Aug. 9, 1974. Détente, SALT I, trip to China (1972)."],
+d:[["1969","Secret bombing of Cambodia"],["1970","EPA ; Kent State"],["June 1971","Pentagon Papers"],["Aug. 1971","End of gold convertibility"],["1972","Watergate break-in ; China trip ; SALT I"],["Jan. 1973","Paris Peace Accords ; Roe v. Wade"],["1973","War Powers Resolution"],["Aug. 9, 1974","Nixon resigns"]]},
+{id:8,t:"Ford and Carter",y:"1974-1981",k:[
+"Ford : the only president never elected. Pardons Nixon (Sept. 1974) → popularity collapses. <q>Neither can we afford an imperiled Presidency.</q>",
+"Ford abroad : Helsinki Accords (1975), Kissinger's shuttle diplomacy, fall of Saigon (April 1975). At home : Congress overrides vetoes, <q>Whip Inflation Now</q>.",
+"Carter : outsider, Baptist, <q>I will never lie to you</q>, wins 1976 with low turnout (~54%). Lack of leadership with a Democratic Congress.",
+"1970s economy : deindustrialization, Rust Belt vs Sun Belt, New York near bankruptcy (1975), oil shocks 1973 and 1979, inflation ~13%.",
+"Confidence (<q>malaise</q>) speech, July 1979 : <q>a crisis of confidence</q> ; energy as the test.",
+"Conservative backlash : against abortion, busing, gay rights, ERA ; death penalty reinstated (1976) ; Moral Majority (Jerry Falwell, 1979).",
+"Foreign policy : Camp David Accords (1978), SALT II (1979), Soviet invasion of Afghanistan (Dec. 1979), Iran hostage crisis (Nov. 1979, 52 hostages, 444 days). From imperial to <q>imperiled</q> presidency."],
+d:[["Aug. 1974","Ford becomes president"],["Sept. 1974","Nixon pardon"],["1975","Helsinki ; fall of Saigon"],["1976","Carter elected"],["1978","Camp David Accords"],["July 1979","Confidence speech"],["Nov. 1979","Iran hostage crisis"]]},
+{id:9,t:"Reagan and the Conservative Revolution",y:"1981-1989",k:[
+"1980 : <q>Let's Make America Great Again</q>, against Big Government, backed by the Moral Majority and the Reagan Democrats ; 44 states. <q>Government is not the solution to our problem, government is the problem.</q>",
+"Supply-side economics vs Keynesianism : tax cuts → investment → trickle-down. Neoliberalism (David Harvey).",
+"Reaganomics (1981) : less spending growth, lower marginal rates, deregulation, control of the money supply. ERTA 1981 (top rate 70% → 50%), Tax Reform Act 1986 (50% → 28%, corporate 46% → 34%).",
+"PATCO strike (Aug. 1981) : 11,000 controllers fired, unions weakened. Cuts to food stamps, AFDC, CETA. Free trade with Canada (1988), deregulation.",
+"Changes the scope of government : less welfare, more defence. Debt from ~33% to 50%+ of GDP, Reagan Recession (1981-82), unemployment over 10% (1982).",
+"1984 : 49 states vs Mondale, <q>It's morning again in America</q>.",
+"Reagan Doctrine : <q>evil empire</q> (1983), freedom fighters (Afghanistan, Contras), Grenada (1983). Iran-Contra : violates the Boland Amendment (1982) ; Tower Commission (1987) ; unitary executive.",
+"End of the Cold War : SDI <q>Star Wars</q> (1983), Gorbachev (1985), INF Treaty (1987), <q>Tear down this wall!</q> (1987). Wall falls Nov. 1989, USSR ends Dec. 1991 (under Bush senior)."],
+d:[["Jan. 20, 1981","Inaugural address"],["Aug. 1981","PATCO strike"],["1983","Evil empire ; SDI ; Grenada"],["1984","Reelection, 49 states"],["1985","Gorbachev in power"],["1986","Tax Reform Act ; Iran-Contra revealed"],["1987","INF Treaty ; Tower Commission"]]},
+{id:10,t:"Clinton and the Third Way",y:"1993-2001",k:[
+"Elected 1992 against George H. W. Bush and Ross Perot (<q>It's the economy, stupid</q>) ; reelected 1996 against Bob Dole.",
+"Third Way / New Democrat : market economy + some social justice. <q>The era of big government is over</q> (1996).",
+"Failed health reform (Hillary, 1993-94), NAFTA (1994), Gingrich's <q>Contract with America</q> and 1994 midterms, shutdowns 1995-96, welfare reform (1996), surpluses and Internet boom.",
+"Only superpower : multilateralism, Bosnia (1995), Kosovo (1999).",
+"Monicagate : impeached by the House (Dec. 1998) for perjury and obstruction, acquitted by the Senate (Feb. 1999).",
+"Impeachment : House votes articles (simple majority), Senate trial (two-thirds to convict). Impeached : Andrew Johnson (1868), Clinton (1998), Trump (2019, 2021) ; Nixon resigned first."],
+d:[["1992","Clinton elected"],["1994","NAFTA ; Republican Congress"],["1996","Welfare reform ; reelection"],["Dec. 1998","Impeached by the House"],["Feb. 1999","Acquitted by the Senate"]]},
+{id:11,t:"George W. Bush and the War on Terror",y:"2001-2009",k:[
+"2000 : Bush v. Gore (Dec. 12, 2000) stops the Florida recount (537 votes) ; Gore wins the popular vote, Bush 271 electoral votes.",
+"Born again, compassionate conservatism (No Child Left Behind, 2002), big tax cuts (2001, 2003), leaves Kyoto (2001).",
+"9/11 : nearly 3,000 dead ; Huntington's <q>clash of civilizations</q> ; rally round the flag (~90%).",
+"War on Terror : axis of evil (2002), Afghanistan (Oct. 2001), Iraq (March 2003, WMD claims false, no UN approval).",
+"Bush Doctrine : preventive war, unilateralism, spreading democracy (neo-conservatives).",
+"Homeland security : PATRIOT Act (Oct. 2001), Department of Homeland Security (2002), Secure Fence Act (2006), civil liberties sacrificed.",
+"2004 : 50.7% against Kerry ; red vs blue America. Decline : Katrina (2005), Democrats win Congress (2006, Pelosi), subprime crisis, Lehman (Sept. 2008), TARP $700 bn.",
+"Imperial presidency : torture (Guantanamo, Abu Ghraib), signing statements, executive privilege, unitary executive (Cheney). Check : Hamdan v. Rumsfeld (2006)."],
+d:[["Dec. 12, 2000","Bush v. Gore"],["Sept. 11, 2001","Attacks"],["Oct. 2001","Afghanistan ; PATRIOT Act"],["March 2003","Iraq invasion"],["Aug. 2005","Hurricane Katrina"],["2006","Hamdan v. Rumsfeld ; Democratic Congress"],["Sept. 2008","Lehman Brothers collapses"]]},
+{id:12,t:"Barack Obama",y:"2009-2017",k:[
+"2008 : long primary against Hillary Clinton, then McCain (with Sarah Palin) ; Biden as VP. <q>Yes We Can</q>, birther movement ; 53% of the vote. Nobel Peace Prize 2009.",
+"Great Recession : Geithner Plan, Recovery and Reinvestment Act (~$787 bn), car industry saved, Dodd-Frank (2010). Unemployment peaks at 10% (2009).",
+"Obamacare (Affordable Care Act, 2010) : individual mandate, Medicaid expansion ; ~20 million covered ; upheld in NFIB v. Sebelius (2012).",
+"Other : Guantanamo closure blocked, Iraq withdrawal (2011), DACA (2012) but <q>deporter in chief</q>, Obergefell (2015), Paris Agreement (2015), New START (2010), bin Laden killed (May 2, 2011), Iran deal (2015), Cuba.",
+"Tea Party (2009), Republicans take the House (2010), debt-ceiling crisis and AAA downgrade (2011).",
+"2012 : reelected against Romney (<q>Bin Laden is dead, General Motors is alive</q>). Senate lost in 2014 : lame duck. Second-term curse.",
+"Michelle Obama : Let's Move!, Joining Forces, Reach Higher, Let Girls Learn."],
+d:[["Nov. 2008","Obama elected"],["Feb. 2009","Recovery Act"],["2010","Obamacare ; Dodd-Frank ; Tea Party wins House"],["May 2, 2011","Bin Laden killed"],["2012","DACA ; NFIB v. Sebelius ; reelection"],["2015","Paris Agreement ; Obergefell ; Iran deal"]]},
+{id:13,t:"Trump, Biden, Trump again",y:"2016-2026",k:[
+"Roots : poor <q>quality of recovery</q> (Lauer), shrinking middle class, sense of disempowerment. MAGA borrowed from Reagan.",
+"2016 : 304 electoral votes vs 227, but Clinton wins ~3 million more votes. Trump breaks the Blue Wall (Wisconsin, Michigan, Pennsylvania).",
+"First term : America First ; Muslim ban, Obamacare repeal fails (McCain), Tax Cuts and Jobs Act (2017, 35% → 21%), tariffs and USMCA (2020), unemployment 3.5% (2019). Leaves Paris, Iran deal, WHO.",
+"Clashes : 35-day shutdown over the Wall (2018-19), Mueller Report (2019), impeached Dec. 2019 (Ukraine), acquitted Feb. 2020. Justices : Gorsuch (2017), Kavanaugh (2018), Barrett (2020) → 6-3 ; Trump v. Hawaii (2018).",
+"2020 : COVID ; Biden 306 vs 232 ; Jan. 6, 2021 Capitol assault ; second impeachment, acquitted.",
+"Biden : American Rescue Plan ($1.9 tn), Afghanistan withdrawal (Aug. 2021), Infrastructure Law (2021), Inflation Reduction Act (2022), Dobbs v. Jackson (2022) overturns Roe, inflation 9%.",
+"2024 : Biden withdraws (July), Harris, Musk ; Trump wins popular vote and 312 electoral votes.",
+"2025-26 : Project 2025 (Heritage Foundation), DOGE (Musk), anti-DEI, Liberation Day tariffs (April 2025), strikes on Iran (June 2025) and war (Feb. 2026), ICE raids (Minneapolis, Jan. 2026). Midterms Nov. 3, 2026 : Democrats win both houses (Senate 56-44), Jeffries set to be first Black Speaker."],
+d:[["Nov. 2016","Trump elected"],["Dec. 2017","Tax Cuts and Jobs Act"],["Dec. 2019","First impeachment"],["Jan. 6, 2021","Capitol assault"],["2022","Inflation Reduction Act ; Dobbs"],["Nov. 2024","Trump reelected"],["April 2025","Liberation Day tariffs"],["Nov. 3, 2026","Midterms : Democratic Congress"]]}
+];
+
+/* ---------- DONNÉES : TRADUCTION, FICHES ---------- */
+const T=[
+{t:"Barème et méthode",k:[
+"Pénalités lourdes : omission -4, non-sens -4, barbarisme -4, grammar killer -4, ponctuation du cours -4, vocabulaire du cours -5, faux-ami -3, contre-sens -3, calque -2 à -3.",
+"Bonus : effort de traduction +2 (étoffement, synonyme, stratégie), point de grammaire du cours bien utilisé +1, vocabulaire du cours +1.",
+"Ne laisse jamais de blanc : une omission coûte -4, une traduction approximative -1 ou -2.",
+"Méthode en 5 temps : 1. lire et situer le genre ; 2. repérer les points du cours (dates, nombres, %, présents, depuis, relatives, doivent, noms propres, titre) ; 3. traduire phrase par phrase, fidèle et fluide ; 4. choisir BrE ou AmE et s'y tenir ; 5. se relire (10 min) : une fois pour le sens, une fois pour la langue.",
+"Mossop : si tu ne comprends pas ta traduction sans le texte source, corrige ; si tu relis deux fois, corrige ; pas de perfectionnisme ; ne retraduis pas ; n'introduis pas d'erreur ; une chose à la fois."]},
+{t:"Séance 2 · Procédés de traduction",k:[
+"Transposition : on change la nature du mot. Il travaille sans s'arrêter → He works tirelessly. Sur une sélection de dates → on selected dates.",
+"Modulation : on change de point de vue. Tu n'as peut-être pas tort → You may be right. Les vampires ne meurent jamais → Vampires live forever. On dit qu'il est sérieux → He's said to be serious.",
+"Emprunt : t-shirt, the British Museum.",
+"Équivalence : Santé ! → Cheers! Il pleut des cordes → It's raining cats and dogs. C'est du chinois → It's all Greek to me. J'ai d'autres chats à fouetter → I have bigger fish to fry. Un tiens vaut mieux… → A bird in the hand is worth two in the bush. Il travaille à 20 km → 12 miles.",
+"Étoffement / réduction : Il a hoché la tête → He nodded.",
+"Réalités françaises : on explicite pour le lecteur. Le Premier ministre → the French Prime Minister ; Arte → Arte (a Franco-German cultural channel)."]},
+{t:"Séance 3 · Ponctuation et nombres",k:[
+"Pas de virgule entre deux phrases complètes : It is late; let's get back home.",
+"Pas d'espace avant : ; ! ? % en anglais. 25 % → 25%.",
+"Deux-points plus rares : pour une liste, such as / for example. Points de suspension → such as… / etc. ou un tiret.",
+"Majuscules : nationalités, langues, jours, mois, titres (tous les mots sauf articles, conjonctions, prépositions).",
+"Séparateurs inversés : 1,5 → 1.5 ; 1 500 → 1,500.",
+"Hundred, thousand, million invariables après un nombre : ten million dollars ; vague : hundreds of people. Deux sur trois → two out of three. Every other week = toutes les deux semaines.",
+"Dates : BrE Saturday 11 July 2026 ; AmE Saturday, July 11, 2026 ; avec the → the 11th of July. 22h00 → 10 p.m. Décennies : the 1990s.",
+"Monnaie : symbole devant (€49, $300,000). An increase in + ce qui augmente ; an increase of + quantité ; a 50% increase in."]},
+{t:"Séance 4 · Traduire un présent",k:[
+"Présent simple : vérité générale, habitude, commentaire sportif, horaire (The train leaves at 10 p.m.), titre de presse, here comes…",
+"Be + -ing : action en cours, temporaire, jugement négatif (They're always bickering), futur arrangé (I'm taking the train tomorrow).",
+"Present perfect : depuis. Durée → for (I have been learning English for 10 years) ; point de départ → since (since 2015). Verbes d'état au perfect simple (I have known her forever).",
+"Prétérit : présent de narration (récit, biographie). En 1997, Ménard traduit… → In 1997, Ménard translated…",
+"Modal : refus (The car won't start), capacité (She can already read), décision immédiate (I'll get it).",
+"Pendant, c'est fini → prétérit + for. During = pendant une période où quelque chose s'est passé."]},
+{t:"Séance 5 · Relatives",k:[
+"Déterminative (sans virgules) : who / which / that, complément omissible. Non déterminative (entre virgules) : who / which, jamais that, jamais d'omission.",
+"« ce qui » reprenant une proposition → , which : She was ten minutes late, which didn't surprise me. « Tout ce qui » → all that.",
+"Alléger : participe présent (a company investing in…), participe passé (the documents attached to this email), préposition (a house with no garden), coordination (took one of the books and opened it)."]},
+{t:"Séance 6 · Shall et must",k:[
+"Shall : futur formel, détermination, proposition (Shall I…?), interdiction, obligation juridique.",
+"American rule : shall = has a duty to, seulement avec un sujet animé (A party shall send notice) ; sujet inanimé → must (Notice must be sent).",
+"ABC rule (Australie, Grande-Bretagne, Canada) : jamais shall, must partout. Au QCM : « selon la règle ABC » = la seule phrase avec must.",
+"À l'examen : personne → shall ou must ; chose → must ; vie courante → must. Garde la même règle sur tout le texte.",
+"Abréviations : e.g., (par exemple), i.e. (c'est-à-dire), viz. (à savoir), cf., etc., vs."]},
+{t:"Séance 8 · Morphologie et composition",k:[
+"Préfixes : counter- (counterbid), dis- (disbeliever), over- (overdo), down- (downsize), fore- (forecaster), in-/im-/il-/ir-.",
+"Suffixes : -proof (protégé contre), -ridden (qui souffre de beaucoup de : crime-ridden), -wise (en ce qui concerne), -fold (multiplié par : twofold), -ish (bluish), -ee (trainee), -less, -free, -friendly.",
+"Composition : le dernier élément porte le sens. a horse-race (course de chevaux) ≠ a race-horse (cheval de course).",
+"Pluriel : cherry-tarts, car keys ; passers-by ; mothers-in-law ; menservants (double pluriel avec man).",
+"Nombre + nom sans -s : a three-year-old child, a 150-page book, a two-hour exam, a 24-hour strike, a two-thirds majority.",
+"Adjectifs composés : blue-eyed, white-haired, home-made, old-fashioned, second-hand."]},
+{t:"Séance 9 · Titres de presse (Swan)",k:[
+"1. pas toujours des phrases ; 2. trois noms ou plus (spyware attack) ; 3. sans article ni be ; 4. présent simple même pour un fait passé ; 5. infinitif pour le futur (star to publish book) ; 6. sans auxiliaire (planet discovered).",
+"Verbes courts et imagés : slash, plummet, unearth, rule out, rage, speak out.",
+"Inflation : les banquiers centraux en accusation → Inflation: central bankers criticised. Crimes environnementaux : les eurodéputés veulent durcir les sanctions → Environmental crime: MEPs want tougher sanctions.",
+"Institutions : majuscule à chaque mot plein (the European Court of Justice, the World Health Organization)."]},
+{t:"Séance 10 · Noms propres",k:[
+"Prénom et nom d'un simple citoyen : jamais traduits (Pierre Martin).",
+"On traduit ce qui a un équivalent attesté : Vienna, The Hague, Beijing, Warsaw, Edinburgh, Brittany, Burgundy, the English Channel, the French Riviera, the Channel Islands, Julius Caesar, Stalin, Aristotle, Moses.",
+"Rues et places : on ne traduit rien (the rue de la Paix, place Grenette).",
+"Patronymes au pluriel : the Durands, the Poissonards' table.",
+"Le Quai d'Orsay → the French Foreign Ministry (le Foreign Office est britannique). La TVA → VAT ; l'OMS → WHO.",
+"Fiction : Snape, Filch, Hogwarts, Frodo Baggins, the Shire, Wuthering Heights, Dogmatix, Getafix, Vitalstatistix."]},
+{t:"Séance 11 · Cohérence, cohésion, citations",k:[
+"Cohésion (Halliday et Hasan) : référence (it, this), substitution, ellipse, conjonction (therefore, as a result), cohésion lexicale.",
+"Délestage (Delisle) : supprimer les doublons. Souligne et met en évidence → highlights ; les Canadiennes et les Canadiens → Canadians ; poursuivre son développement futur → continue expanding.",
+"Au QCM : le bon paragraphe varie les reprises (it, which, they) et emploie des connecteurs justes ; un however sans opposition casse la cohérence.",
+"Citations : traduction plus littérale ; mot intraduisible gardé entre guillemets avec une glose. Verbe introducteur sobre : said, stated (pas declared)."]},
+{t:"Faux amis du cours",k:[
+"company (société) · firm (petite entreprise) · enterprise (initiative).",
+"an offer (promotion) ≠ an offering (ce que propose l'entreprise : entertainment offering).",
+"organic (bio) ≠ biological (scientifique : biological warfare).",
+"sustainable (durable écologiquement) ≠ durable / lasting (qui dure). Sustainability ≠ durability.",
+"commitment (engagement, promesse) ≠ engagement (fiançailles, combat).",
+"refillable (flacon) ≠ rechargeable (batterie). single-use (usage unique) vs disposable (jetable).",
+"products ≠ produce (fruits et légumes, indénombrable). damage (dégâts) ≠ damages (dommages et intérêts).",
+"information, advice, data, waste, produce : indénombrables.",
+"survey (sondage) ≠ investigation / inquiry (enquête officielle). accountability (rendre des comptes).",
+"grâce à (formel) → through, by means of ; thanks to trop familier. être à l'origine de → cause, lead to, trigger.",
+"legal proceedings (procédure) · trial (procès) · case (affaire). collaborateur → employee. Direction → department. rédaction → editors.",
+"profitable (rentable) ≠ beneficial (bénéfique). a cultural shift (basculement). un échange au tennis → a rally."]}
+];
+
+/* ---------- VOCABULAIRE ---------- */
+const V=[
+["dévoiler","unveil, reveal","Astérix"],["spectacle nocturne","night-time show","Astérix"],["frapper fort","go all out, pull out all the stops","Astérix"],["totalement inédit","brand-new, never-before-seen","Astérix"],["technologies de pointe","cutting-edge technology","Astérix"],["bande dessinée","comic book, graphic novel","Astérix"],["marquer un nouveau cap","reach a new milestone","Astérix"],["offre de divertissement","entertainment offering","Astérix"],["récit visuel","visual narrative","Astérix"],["fidèle à l'esprit de","true to the spirit of","Astérix"],["tarif avantageux","special rate, great deal","Astérix"],["sur une sélection de dates","on selected dates","Astérix"],["les bons plans","deals, special offers","Astérix"],
+["musique générée par l'IA","AI-generated music","Deezer"],["plateforme de streaming","streaming platform","Deezer"],["morceau, titre","track","Deezer"],["personnes interrogées","respondents","Deezer"],["signaler (marquer)","flag, tag, label","Deezer"],["à l'avant-garde de","at the forefront of","Deezer"],["suivre l'exemple de","follow someone's lead","Deezer"],["PDG","CEO","Deezer"],["notes à l'attention des rédactions","notes to editors","Deezer"],["titres mis en ligne quotidiennement","daily uploads","Deezer"],["une augmentation constante de","a steady increase in","Deezer"],["entièrement synthétique","fully synthetic","Deezer"],
+["terre battue","clay, clay court","Perrier"],["partenaire historique","long-standing partner","Perrier"],["échange (tennis)","rally","Perrier"],["tribune","stand, grandstand","Perrier"],["incarner","embody","Perrier"],["art de vivre à la française","the French art of living","Perrier"],["rayonnement français","French influence","Perrier"],["s'imposer comme","establish itself as","Perrier"],["incontournable","essential, must-see","Perrier"],["vivre l'instant présent","live in the moment","Perrier"],["marque emblématique","iconic brand","Perrier"],["électricité bas-carbone","low-carbon electricity","Perrier"],["éolienne","wind turbine","Perrier"],
+["chaîne d'approvisionnement","supply chain","Picture"],["filature, tricotage, tissage","spinning, knitting, weaving","Picture"],["teinture, assemblage","dyeing, assembly","Picture"],["or (connecteur)","however, yet","Picture"],["centrale à charbon","coal-fired power plant","Picture"],["gaz à effet de serre","greenhouse gases (GHG)","Picture"],["GIEC","IPCC","Picture"],["d'ici 2032","by 2032","Picture"],["année de référence","baseline year","Picture"],["part (proportion)","share","Picture"],["énergies renouvelables","renewable energy","Picture"],["panneau solaire","solar panel","Picture"],["transition écologique","green transition","Picture"],
+["code de conduite des fournisseurs","supplier code of conduct","Richemont"],["matière première","raw material","Richemont"],["approvisionnement (origine)","sourcing","Richemont"],["biosourcé","bio-based","Richemont"],["être conforme à une norme","comply with a standard","Richemont"],["duvet","down","Richemont"],["circuit fermé","closed-loop","Richemont"],["bien-être animal","animal welfare","Richemont"],["peau de crocodilien","crocodilian skin","Richemont"],["sur demande","upon request","Richemont"],["abattoir / abattage","slaughterhouse / slaughter","Richemont"],["tannerie / tannage","tannery / tanning","Richemont"],["œufs de poules élevées en plein air","free-range eggs","Richemont"],
+["traces d'usure","signs of wear","Vinted"],["très bon état","very good condition","Vinted"],["fermeture éclair","zip (BrE), zipper (AmE)","Vinted"],["neuf avec étiquette","new with tags","Vinted"],["intemporel","timeless","Vinted"],["expédition","shipping","Vinted"],
+["hôtellerie","hospitality, hotel industry","Accor"],["sur mesure","tailor-made","Accor"],["performance extra-financière","non-financial performance","Accor"],["changement culturel","cultural shift","Accor"],["être déterminant dans","be instrumental in","Accor"],["notre engagement durable","our sustainability commitment","Accor"],["linge de lit","bed linen","Accor"],["écolabellisé","eco-labelled (BrE)","Accor"],["produits d'hygiène","toiletries","Accor"],["flacon rechargeable","refillable","Accor"],["consigné","returnable","Accor"],["à usage unique","single-use","Accor"],["issu du commerce équitable","fair-trade","Accor"],["hôtes (clients)","guests","Accor"],
+["eurodéputés","MEPs","Eurodéputés"],["durcir les sanctions","toughen sanctions","Eurodéputés"],["appeler à","call for","Eurodéputés"],["épuisement des ressources en eau","depletion of water resources","Eurodéputés"],["contrevenant","offender","Eurodéputés"],["être passible de (infraction)","be punishable by","Eurodéputés"],["chiffre d'affaires","turnover","Eurodéputés"],["exercice comptable","financial year","Eurodéputés"],["principe pollueur-payeur","polluter pays principle","Eurodéputés"],["droit interne","domestic law","Eurodéputés"],["effet cliquet","ratchet effect","Eurodéputés"],
+["chantier","construction site","Vinci"],["être mis en examen","be placed under investigation","Vinci"],["travail forcé","forced labour (BrE)","Vinci"],["déposer une plainte","file / lodge a complaint","Vinci"],["procédure judiciaire","legal proceedings","Vinci"],["procès","trial","Vinci"],["chaleur étouffante","stifling heat","Vinci"],["évanouissement","fainting spell","Vinci"],["déposer un recours","lodge an appeal","Vinci"],
+["vie privée (droit canadien)","privacy","OpenAI"],["protection des renseignements personnels","personal information protection","OpenAI"],["manquement en matière de responsabilité","lack of accountability","OpenAI"],["préjudice","harm","OpenAI"],["a déclaré","said, stated","OpenAI"],["trimestriel","quarterly","OpenAI"],["être en droit de","be entitled to","OpenAI"],
+["démarche","initiative, approach","Campanile"],["dans la continuité de nos engagements","in line with our commitments","Campanile"],["déploiement","implementation, rollout","Campanile"],["du monde entier","worldwide","Campanile"],["standards de développement durable","sustainability standards","Campanile"],["critères","criteria (sing. criterion)","Campanile"],["face à","facing, in response to","Campanile"],["d'ici fin 2025","by the end of 2025","Campanile"],["lutter contre","fight against, tackle","Campanile"],["établissements","hotels, premises","Campanile"],["empreinte carbone","carbon footprint","Campanile"],["sur l'ensemble du réseau","across the entire network","Campanile"]
+];
+
+/* ---------- CARTES CIVI ---------- */
+const CC=[
+[1,"Black Tuesday","October 29, 1929 : Wall Street Crash, 16 million shares traded"],[1,"Rugged individualism","Hoover's belief : individuals responsible for themselves, limited government"],[1,"Hoovervilles","Shanty towns of the Depression, symbol of Hoover's failure"],[1,"The 3 Rs","Relief, Recovery, Reform"],[1,"Glass-Steagall Act (1933)","Separates commercial and investment banks ; creates the FDIC"],[1,"Wagner Act (1935)","Right to join unions, bargain collectively, strike"],[1,"Social Security Act","August 14, 1935 : pensions, unemployment insurance, aid to vulnerable groups"],[1,"Court-packing plan","1937 : FDR wants up to 6 new justices ; abandoned"],[1,"Schechter v. US","1935 : NIRA declared unconstitutional"],
+[2,"Cash and carry","1937 : belligerents pay cash and carry goods themselves"],[2,"Lend-Lease Act","March 1941 : arms lent or leased to Britain, then USSR ; arsenal of democracy"],[2,"Four Freedoms","Jan. 6, 1941 : speech, worship, from want, from fear"],[2,"Pearl Harbor","Dec. 7, 1941 ; 2,403 Americans killed"],[2,"Executive Order 9066","Feb. 19, 1942 : internment of 110,000 Japanese Americans"],[2,"Korematsu v. US","Dec. 18, 1944 : Supreme Court upholds internment (6-3)"],[2,"Bretton Woods","July 1944 : dollar as international currency, IMF, World Bank"],[2,"Manhattan Project","Secret atomic bomb program, Los Alamos, Oppenheimer"],
+[3,"Truman Doctrine","March 12, 1947 : support free peoples (Greece, Turkey), $400 million"],[3,"Containment","George Kennan : limit the spread of communism ; Marshall Plan + alliances"],[3,"Marshall Plan","About $13 billion to rebuild Western Europe (announced 1947)"],[3,"NATO","April 4, 1949 : collective defense"],[3,"Taft-Hartley Act","1947 : limits unions, passed over Truman's veto"],[3,"22nd Amendment","Passed 1947, ratified 1951 : two-term limit"],[3,"National Security Act","1947 : NSC, Department of Defense, CIA"],[3,"Youngstown v. Sawyer","1952 : Truman cannot seize the steel mills"],[3,"Two presidencies theory","Wildavsky (1966) : weak at home, powerful abroad"],[3,"Imperial Presidency","Arthur Schlesinger's book, 1973"],
+[4,"Wheeling speech","Feb. 9, 1950 : McCarthy claims 205 communists in the State Department"],[4,"Lavender Scare","EO 10450 (1953) targets homosexuals as security risks"],[4,"HUAC","House Committee on Un-American Activities ; Hollywood Ten (1947)"],[4,"The Affluent Society","Galbraith, 1958"],[4,"Brinkmanship","Dulles : push to the brink, threat of massive retaliation"],[4,"Sputnik","Oct. 4, 1957 → NDEA and NASA (1958)"],[4,"Progressive conservatism","Eisenhower : economically conservative, extends the New Deal"],
+[5,"New Frontier","JFK's 1960 platform"],[5,"Cuban Missile Crisis","Oct. 1962 : 13 days at the brink of nuclear war"],[5,"Great Society speech","May 1964, University of Michigan : cities, countryside, classrooms"],[5,"Gulf of Tonkin Resolution","Aug. 7, 1964 : blank check for Vietnam, no declaration of war"],[5,"Tet Offensive","January 1968 : military failure, psychological shock"],[5,"Medicare / Medicaid","1965 : over-65s / the poor"],
+[6,"Plessy v. Ferguson","1896 : separate but equal"],[6,"Brown v. Board of Education","1954 : segregated schools inherently unequal (Warren Court)"],[6,"Little Rock Nine","1957 : Eisenhower sends the 101st Airborne"],[6,"March on Washington","Aug. 28, 1963 : 250,000 people, I Have a Dream"],[6,"Civil Rights Act","July 2, 1964 : bans discrimination, segregation in public accommodations"],[6,"Voting Rights Act","August 1965 : bans literacy tests, federal supervision"],[6,"Bloody Sunday","March 7, 1965, Edmund Pettus Bridge, Selma"],[6,"Stonewall riots","June 1969, New York : start of Gay Liberation"],
+[7,"Silent majority","Nixon's white middle-class Americans who felt forgotten"],[7,"Vietnamization","Withdraw US troops, let South Vietnam fight"],[7,"Pentagon Papers","Leaked by Ellsberg, NYT June 1971 ; NYT v. US protects publication"],[7,"War Powers Resolution","1973 : inform Congress within 48 h, withdraw after 60 days"],[7,"US v. Nixon","1974 : Nixon must hand over the tapes"],[7,"Saturday Night Massacre","Oct. 1973 : special prosecutor Cox fired"],[7,"Stagflation","Stagnation + high inflation"],[7,"New Federalism","Nixon gives money and power back to the states"],
+[8,"Ford","Only president never elected ; pardoned Nixon"],[8,"Confidence speech","July 1979, Carter : a crisis of confidence (malaise speech)"],[8,"Moral Majority","1979, Jerry Falwell, evangelical Christians"],[8,"Camp David Accords","1978 : peace between Egypt and Israel"],[8,"Iran hostage crisis","Nov. 1979, 52 hostages, 444 days"],[8,"Rust Belt","Declining industrial Northeast and Midwest"],
+[9,"Supply-side economics","Tax cuts → investment → growth, trickle-down"],[9,"PATCO","Aug. 1981 : Reagan fires 11,000 air traffic controllers"],[9,"Iran-Contra","Secret arms sales to Iran, money to the Contras ; violates the Boland Amendment"],[9,"INF Treaty","1987 : eliminates intermediate-range nuclear missiles"],[9,"SDI","1983, Star Wars : anti-missile shield"],[9,"Evil empire","Reagan on the USSR, 1983"],
+[10,"Third Way","Clinton : market economy + social justice ; New Democrat"],[10,"Contract with America","Newt Gingrich, 1994 midterms"],[10,"Impeachment","House : simple majority ; Senate : two thirds to remove"],
+[11,"Bush v. Gore","Dec. 12, 2000 : recount stopped, 537 votes in Florida"],[11,"Bush Doctrine","Preventive war, unilateralism, spreading democracy"],[11,"PATRIOT Act","Oct. 2001 : surveillance and detention powers"],[11,"Hamdan v. Rumsfeld","2006 : Guantanamo military commissions illegal"],[11,"Signing statements","Bush announces how he will interpret (or ignore) a law"],
+[12,"Affordable Care Act","2010, Obamacare ; upheld in NFIB v. Sebelius (2012)"],[12,"Dodd-Frank Act","2010 : regulates Wall Street"],[12,"DACA","2012 : protects the Dreamers from deportation"],[12,"Tea Party","2009 : Taxed Enough Already ; Sarah Palin"],[12,"Second-term curse","Watergate, Iran-Contra, Monicagate, Iraq"],
+[13,"Blue Wall","Wisconsin, Michigan, Pennsylvania : broken by Trump in 2016"],[13,"Trump's justices","Gorsuch 2017, Kavanaugh 2018, Barrett 2020 → 6-3"],[13,"Dobbs v. Jackson","2022 : overturns Roe v. Wade"],[13,"Project 2025","Heritage Foundation program"],[13,"DOGE","Department of Government Efficiency, Elon Musk"],[13,"2026 midterms","Nov. 3, 2026 : Democrats win both houses, Senate 56-44"]
+];
+
+/* ---------- QCM ---------- */
+const QC=[
+[1,"What triggered the Great Depression?",["The Dust Bowl","The Wall Street Crash of October 1929","The Hawley-Smoot Tariff","The New Deal"],1,"The crash was the trigger ; credit, overproduction, the farm crisis and lack of regulation were the deeper causes."],
+[1,"What did the Reconstruction Finance Corporation (1932) do?",["Gave direct aid to the unemployed","Lent money to banks, railroads and big companies","Insured bank deposits","Created jobs for young men"],1,"Hoover helped institutions but refused direct federal aid to individuals."],
+[1,"Which law created the FDIC?",["Wagner Act","Social Security Act","Glass-Steagall Banking Act","Emergency Banking Relief Act"],2,"Glass-Steagall (June 16, 1933) separated commercial and investment banks and created the FDIC."],
+[1,"The Wagner Act (1935) guaranteed…",["old-age pensions","workers' right to unionise, bargain and strike","higher taxes on the rich","subsidies to farmers"],1,"National Labor Relations Act, July 5, 1935."],
+[1,"Which case declared the NIRA unconstitutional?",["Schechter v. US (1935)","Korematsu v. US","Yates v. US","Plessy v. Ferguson"],0,"Schechter v. US, 1935 ; the first AAA fell in 1936."],
+[2,"The cash and carry clause meant belligerents had to…",["borrow from US banks","pay cash and transport the goods themselves","buy only food","use American ships"],1,"In practice it helped Britain and France, who controlled the seas."],
+[2,"Which is NOT one of FDR's Four Freedoms?",["Freedom from want","Freedom of worship","Freedom of the press","Freedom from fear"],2,"Speech and expression, worship, from want, from fear."],
+[2,"Executive Order 9066 (1942) led to…",["the first peacetime draft","the internment of Japanese Americans","rationing","the Manhattan Project"],1,"110,000 interned, two thirds US citizens ; upheld in Korematsu (1944)."],
+[2,"Bretton Woods (1944) created…",["the UN and NATO","the IMF and the World Bank","the Marshall Plan","the League of Nations"],1,"The dollar became the international currency."],
+[3,"Containment was theorised by…",["George Kennan","Arthur Schlesinger","Aaron Wildavsky","John Foster Dulles"],0,"Two pillars : economic (Marshall Plan) and military (NATO)."],
+[3,"The National Security Act (1947) created…",["NASA and NDEA","the NSC, the Department of Defense and the CIA","the FBI","Homeland Security"],1,"Part of Truman's governmental reorganisation."],
+[3,"How did Truman send troops to Korea?",["After a declaration of war","As a police action under a UN mandate, without asking Congress","Through the Gulf of Tonkin Resolution","With the War Powers Resolution"],1,"A sign of growing presidential power."],
+[3,"Youngstown Sheet & Tube Co. v. Sawyer (1952) shows that…",["checks and balances still worked","the Court supported Truman","unions were banned","the steel industry was nationalised"],0,"Truman had no constitutional power to seize the steel mills."],
+[3,"The 22nd Amendment…",["ended Prohibition","limited presidents to two terms","gave women the vote","abolished slavery"],1,"Passed 1947, ratified 1951."],
+[4,"In his Wheeling speech (1950), McCarthy claimed…",["the USSR had the bomb","205 communists worked in the State Department","Hollywood was communist","the army was infiltrated"],1,"February 9, 1950."],
+[4,"Brinkmanship was the strategy of…",["Kennan","Dulles","Kissinger","Marshall"],1,"Push a crisis to the brink, threat of massive retaliation."],
+[4,"Sputnik (1957) led Eisenhower to create…",["the CIA","NASA and the NDEA (1958)","the Peace Corps","the Department of Energy"],1,"The Space Race began with the USSR ahead."],
+[4,"Who wrote The Affluent Society (1958)?",["Michael Harrington","John Kenneth Galbraith","Daniel Bell","David Harvey"],1,"Harrington wrote The Other America (1962)."],
+[5,"The Gulf of Tonkin Resolution (1964) was…",["a declaration of war","a blank check for the president","a peace treaty","a civil rights law"],1,"Never a declaration of war."],
+[5,"Which law of 1965 ended national-origin quotas?",["Voting Rights Act","Immigration and Nationality Act","ESEA","Civil Rights Act"],1,"Part of the Great Society."],
+[5,"Why did the Deep South vote for Goldwater in 1964?",["Because of Vietnam","Because Democrats supported civil rights","Because of the economy","Because of Watergate"],1,"Beginning of a historic political realignment."],
+[6,"Plessy v. Ferguson (1896) established…",["the end of segregation","separate but equal","affirmative action","voting rights"],1,"Overturned in education by Brown (1954)."],
+[6,"Who sent the 101st Airborne to Little Rock in 1957?",["Truman","Eisenhower","Kennedy","Johnson"],1,"To escort the Little Rock Nine."],
+[6,"Which law banned literacy tests?",["Civil Rights Act 1957","Civil Rights Act 1964","Voting Rights Act 1965","EO 11246"],2,"The 1964 Act did not deal with voting rights."],
+[6,"Which organisation did Martin Luther King lead?",["NAACP","SCLC","CORE","SNCC"],1,"Southern Christian Leadership Conference, 1957."],
+[7,"The War Powers Resolution (1973) requires the president to…",["get a declaration of war","inform Congress within 48 hours and withdraw after 60 days without approval","consult the UN","ask the Supreme Court"],1,"Passed over Nixon's veto."],
+[7,"In August 1971, Nixon…",["resigned","ended the dollar's convertibility into gold","signed the Paris Accords","created the EPA"],1,"End of Bretton Woods, with a 10% tariff and a wage-price freeze."],
+[7,"US v. Nixon (1974) forced Nixon to…",["stop bombing Cambodia","hand over the tapes","release the Pentagon Papers","spend impounded funds"],1,"Executive privilege is not absolute."],
+[7,"Who leaked the Pentagon Papers?",["Deep Throat","Daniel Ellsberg","John Dean","Archibald Cox"],1,"Published by the New York Times, June 1971."],
+[8,"Gerald Ford is the only president who…",["resigned","was never elected president or vice president","was impeached twice","served three terms"],1,"Appointed VP after Agnew resigned."],
+[8,"Carter's greatest foreign policy success was…",["SALT II","the Camp David Accords (1978)","the hostage rescue","Helsinki"],1,"Peace between Egypt and Israel."],
+[8,"Who led the Moral Majority (1979)?",["Jerry Falwell","Newt Gingrich","Barry Goldwater","George Wallace"],0,"Evangelical Christians who backed Reagan."],
+[9,"Supply-side economics relies on…",["public spending to boost demand","tax cuts to stimulate investment and production","nationalisations","higher tariffs"],1,"The opposite of Keynesian demand-side policy."],
+[9,"The Iran-Contra affair violated…",["the 22nd Amendment","the Boland Amendment","the Taft-Hartley Act","NAFTA"],1,"Congress had forbidden aid to the Contras."],
+[9,"The INF Treaty (1987)…",["ended the Vietnam War","eliminated intermediate-range nuclear missiles","created SDI","reunified Germany"],1,"Reagan and Gorbachev."],
+[10,"To remove a president, the Senate needs…",["a simple majority","a two-thirds majority","unanimity","three quarters"],1,"The House impeaches by simple majority."],
+[10,"Which phrase is Clinton's?",["Government is the problem","The era of big government is over","Yes we can","Make America great again"],1,"1996, the Third Way."],
+[11,"In Bush v. Gore (2000), the Supreme Court…",["ordered a recount","stopped the Florida recount","gave Gore Florida","cancelled the election"],1,"Bush won Florida by 537 votes."],
+[11,"Which is NOT part of the Bush Doctrine?",["Preventive war","Unilateralism","Containment","Spreading democracy"],2,"Containment is Truman's."],
+[11,"Hamdan v. Rumsfeld (2006) ruled that…",["the PATRIOT Act was illegal","Guantanamo military commissions were illegal","the Iraq War was illegal","torture was allowed"],1,"A check on Bush's imperial presidency."],
+[12,"Obamacare was upheld in…",["Obergefell v. Hodges","NFIB v. Sebelius (2012)","Dobbs v. Jackson","Trump v. Hawaii"],1,"The mandate was accepted as a tax."],
+[12,"DACA (2012) protects…",["veterans","young undocumented immigrants brought as children","banks","same-sex couples"],1,"The Dreamers ; Obama also deported ~3 million."],
+[13,"In 2016, Trump won…",["the popular vote only","the Electoral College but not the popular vote","both","neither"],1,"304 electoral votes ; Clinton ~3 million more votes."],
+[13,"Dobbs v. Jackson (2022)…",["legalised abortion","overturned Roe v. Wade","upheld Obamacare","ended DACA"],1,"Abortion became a state matter."],
+[13,"After the 2026 midterms, the Senate stands at…",["50-50","53-47 Republican","56-44 Democratic","60-40 Democratic"],2,"Democrats flipped nine seats."]
+];
+const QT=[
+["Dans le contexte de l'agriculture, quelle paire est correcte ?",["biological agriculture / organic warfare","bio agriculture / organic war","organic farming / biological warfare","green farming / chemical war"],2,"Agriculture biologique = organic farming ; guerre biologique = biological warfare."],
+["Quelle phrase est correcte en anglais juridique standard ?",["We received many useful informations about the legal proceduring.","We received a lot of useful information about the legal proceedings.","We received many useful information about the legal procedures.","We received several useful informations about the legal proceedings."],1,"Information est indénombrable ; la procédure judiciaire = legal proceedings."],
+["Quel est un vrai titre de presse anglais ?",["The central bankers are criticised for their decisions on inflation.","Central bankers are being criticised for their decisions on the inflation.","The inflation of the country is criticised by the central bankers.","Central bankers criticised over inflation."],3,"Pas d'article, pas d'auxiliaire be (règles 3 et 6)."],
+["« Principe pollueur-payeur » se traduit par :",["Polluting payer principle","Polluter pays principle","Principle of paying polluters","Environmental fine principle"],1,"Expression consacrée du droit européen."],
+["Quelle phrase respecte la règle ABC ?",["Suppliers shall respect all the conditions of the contract.","The Seller shall refund the Buyer within 60 days.","Tanneries must act in order to protect animals' rights.","Les trois sont correctes."],2,"Règle ABC : jamais shall, must partout."],
+["« La Cour de justice de l'UE examine ces affaires depuis plus de dix ans. »",["The European court of justice has examined … since more than ten years.","The European Court of Justice examined … for 2010.","The European Court of Justice has examined … for more than ten years.","The European Court of Justice examines … since 2010."],2,"Majuscules à l'institution, present perfect + for avec une durée."],
+["« Plus de 25 000 délégués… à Vienne… l'OMS »",["25.000 delegates … Vien … World Health Organization","25 thousand delegates … vienna … World health organisation","25,000 delegates … Vienna … World Health Organization","25.000 delegates … Vienna … World Health Organization"],2,"Virgule des milliers, Vienna, majuscule à chaque mot de l'institution."],
+["Le plus idiomatique pour « sont à l'origine de nombreux feux de forêt » :",["are at the origin of numerous forest fires","are causing numerous forest fires"],1,"At the origin of est un calque."],
+["Quel pluriel est INCORRECT ?",["Mothers-in-law","Toothbrushes","Cherry-tarts","Manservants"],3,"Avec man en premier élément, double pluriel : menservants."],
+["Le paragraphe le plus cohérent et cohésif est celui qui…",["répète « Plastic pollution » au début de chaque phrase","varie les reprises (it, which, they) et utilise des connecteurs justes","multiplie however, moreover, on the other hand","revient à la fin sur la première phrase"],1,"Référence, conjonction, progression logique."],
+["« Ils habitent ici depuis 1974. »",["They live here since 1974.","They have lived here since 1974.","They have lived here for 1974.","They lived here since 1974."],1,"Point de départ : present perfect + since."],
+["« Paul entre et s'assoit près de la fenêtre. » (récit)",["Paul enters and sits near the window.","Paul is entering and sitting near the window.","Paul entered and sat near the window.","Paul has entered and sat near the window."],2,"Présent de narration → prétérit."],
+["« La voiture ne démarre pas. »",["The car doesn't start.","The car won't start.","The car isn't starting.","The car can't to start."],1,"Refus d'un objet : won't."],
+["Comment écrit-on 1,5 litre et 1 500 participants ?",["1,5 liters / 1 500 attendees","1.5 liters / 1,500 attendees","1.5 liters / 1.500 attendees","1,5 liters / 1,500 attendees"],1,"Point décimal, virgule des milliers."],
+["« Il est tard, rentrons à la maison. »",["It is late, let's get back home.","It is late; let's get back home.","It is late : let's get back home.","It is late let's get back home."],1,"Deux phrases complètes ne se relient pas par une virgule."],
+["« Mon frère, qui m'a donné le livre, est marié. »",["My brother that gave me the book is married.","My brother, that gave me the book, is married.","My brother, who gave me the book, is married.","My brother, which gave me the book, is married."],2,"Non déterminative, animé : who entre virgules, jamais that."],
+["« Les documents qui sont joints à ce courriel » : la plus légère ?",["The documents which are attached to this email","The documents attached to this email","The documents who are attached to this email","The documents what are attached to this email"],1,"Relative allégée par un participe passé."],
+["Un enfant de trois ans :",["a three-years-old child","a three-year-old child","a three years old child","a child of three-years-old"],1,"Nombre + nom en adjectif composé : pas de -s, traits d'union."],
+["Quel suffixe veut dire « qui souffre d'un grand nombre de » ?",["-proof","-ridden","-wise","-fold"],1,"crime-ridden = à forte criminalité."],
+["« Pierre Martin a rencontré le maire de Grenoble. »",["Peter Martin met the mayor of Grenoble.","Pierre Martin met the mayor of Grenoble.","Pierre Martin has met the Grenoble's mayor.","Peter Martin has met the mayor of Grenoble."],1,"On ne traduit pas le prénom d'un simple citoyen."],
+["« Notre engagement durable » (page RSE) :",["Our durable engagement","Our sustainable commitment","Our sustainability commitment","Our lasting engagement"],2,"Engagement = commitment, en faveur de la durabilité."],
+["« Le bien-être animal doit être garanti grâce à des mécanismes robustes. »",["thanks to robust mechanisms","through robust verification mechanisms","because of robust mechanisms","due to robust mechanisms"],1,"Texte juridique : through / by means of."],
+["« Le Quai d'Orsay a publié un communiqué. »",["The Quai d'Orsay street published…","The French Foreign Ministry published…","The Foreign Office published…","The Orsay Quay published…"],1,"The Foreign Office est le ministère britannique."],
+["« Une augmentation de 50 % du contenu synthétique » :",["an increase of synthetic content of 50%","a 50% increase in synthetic content","an increase in 50% of synthetic content","a 50% increase of synthetic contents"],1,"Taux + ce qui augmente : a 50% increase in."],
+["« Il travaille ici depuis deux mois » (il y est toujours) :",["He works here since two months.","He worked here for two months.","He has worked here for two months.","He has worked here since two months."],2,"Durée qui continue : present perfect + for."],
+["« Les lingettes ne doivent pas être jetées dans les toilettes. »",["Wipes shall not be flushed down the toilet.","Wipes must not be flushed down the toilet.","Wipes don't have to be flushed.","Wipes should not to be flushed."],1,"Sujet inanimé → must."],
+["« Ils vont à Londres toutes les deux semaines. »",["They go to London all the two weeks.","They go to London every two week.","They go to London every other week.","They go to London each two weeks."],2,"Toutes les deux semaines = every other week."],
+["Quelle date est au format américain ?",["Saturday 11 July 2026","Saturday, July 11, 2026","Saturday, the 11 of July","saturday, july 11"],1,"Mois puis jour, virgules ; majuscules aux jours et mois."],
+["« Des centaines de personnes » / « dix millions de dollars » :",["hundred of people / ten millions dollars","hundreds of people / ten million dollars","hundreds people / ten millions of dollars","hundreds of people / ten millions dollars"],1,"Seuls les nombres vagues prennent -s et of."],
+["« Une entreprise qui investit dans les énergies renouvelables » :",["A company who invests in renewable energies","A company investing in renewable energy","A company which invest in renewables energies","A company that investing in renewable energy"],1,"Relative allégée par un participe présent ; energy indénombrable."],
+["« Tout ce qui restait était un portefeuille vide. »",["All what was left was an empty wallet.","All that was left was an empty wallet.","Everything which left was an empty wallet.","All was left an empty wallet."],1,"Tout ce qui = all that."],
+["« Il a hoché la tête » → He nodded. Quel procédé ?",["Emprunt","Modulation","Réduction","Équivalence"],2,"La langue d'arrivée a besoin de moins de mots."],
+["« Les eurodéputés » se traduit par :",["the Europe deputies","MEPs","the European députés","the EU parliamentarians members"],1,"Members of the European Parliament."],
+["Selon l'American rule, quelle phrase est correcte ?",["Notice shall be sent within 30 days.","A party shall send notice within 30 days.","The goods shall be delivered.","Information shall be accurate."],1,"Shall seulement avec un sujet animé."]
+];
+
+/* ---------- PHRASES À TRADUIRE ---------- */
+const S=[
+["Présent","Son métier ? Elle traduit des romans pour Gallimard.","She translates novels for Gallimard.","Habitude : présent simple."],
+["Présent","Ne fais pas de bruit. Elle traduit un article important.","Don't make any noise. She is translating an important article.","Action en cours : be + -ing."],
+["Présent","Elle traduit des romans depuis qu'elle a vingt-cinq ans.","She has been translating novels since she was twenty-five.","Depuis + point de départ : present perfect + since."],
+["Présent","Tiens, voilà le bus qui arrive !","Look, here comes the bus!","Here + présent simple."],
+["Présent","Je prends le train pour King's Cross demain matin.","I'm taking the train to King's Cross tomorrow morning.","Futur arrangé : be + -ing."],
+["Présent","Il est toujours en train de se plaindre !","He's always complaining!","Jugement négatif : be + -ing."],
+["Présent","Ce jour-là, Marie ouvre la lettre, lit les premières lignes et comprend toute la vérité.","That day, Marie opened the letter, read the first few lines and understood the whole truth.","Présent de narration → prétérit."],
+["Présent","Elle est beaucoup plus heureuse depuis qu'elle l'a quitté.","She has been much happier since she left him.","Present perfect + since."],
+["Nombres","Les États-Unis comptent environ 342 millions d'habitants.","The United States has a population of about 342 million.","Million invariable après un nombre."],
+["Nombres","On s'attend à ce que 2 000 personnes assistent à la cérémonie, qui aura lieu le lundi 24 mai.","2,000 people are expected to attend the ceremony, which will take place on Monday, May 24.","Virgule des milliers ; date AmE (BrE : Monday 24 May)."],
+["Nombres","Le PNB a augmenté de 15 % au cours des dix dernières années.","The country's gross national product has grown by 15% over the past ten years.","15% collé ; grow by."],
+["Nombres","Il a réussi son examen : il avait beaucoup travaillé.","He passed his exam – he had worked very hard.","Deux-points français → tiret ou point-virgule."],
+["Nombres","Cette pièce est lumineuse, spacieuse, agréable.","This room is bright, spacious and pleasant.","Énumération : and entre les deux derniers."],
+["Relatives","Son père, qui vit à Los Angeles, aura 78 ans l'année prochaine.","His father, who lives in Los Angeles, will turn 78 next year.","Non déterminative : who entre virgules."],
+["Relatives","Elle avait dix minutes de retard, ce qui ne m'avait pas étonné.","She was ten minutes late, which didn't surprise me.","Ce qui → , which."],
+["Relatives","Ils habitent dans une maison qui n'a pas de jardin.","They live in a house with no garden.","Relative allégée par une préposition."],
+["Relatives","Les documents qui sont joints à ce courriel doivent être signés.","The documents attached to this email must be signed.","Participe passé ; must avec un sujet inanimé."],
+["Shall / must","Les informations doivent être exactes, précises, actuelles et complètes.","The information must be accurate, precise, current and complete.","Inanimé → must ; information indénombrable."],
+["Shall / must","Les fournisseurs doivent respecter les normes de production.","Suppliers shall/must comply with production standards.","Sujet animé : shall ou must."],
+["Shall / must","Toutes les commandes passées sur le site doivent être destinées à des fins personnelles.","All orders placed on the website must be for personal use.","Inanimé → must ; participe passé placed."],
+["Noms propres","Les Durand habitent désormais à Vienne (Autriche).","The Durands now live in Vienna (Austria).","Patronyme au pluriel ; Vienna."],
+["Noms propres","Pierre Martin a rencontré le maire de Grenoble hier matin.","Pierre Martin met the mayor of Grenoble yesterday morning.","Nom non traduit ; prétérit avec un moment passé."],
+["Noms propres","Le Premier ministre a dévoilé son projet de réforme de la Sécurité sociale.","The French Prime Minister unveiled his plans for a reform of the healthcare system.","Réalité française explicitée."],
+["Titres","Crimes environnementaux : les eurodéputés veulent durcir les sanctions","Environmental crime: MEPs want tougher sanctions","Titre : présent simple, pas d'article, pas d'espace avant les deux-points."],
+["Titres","En France, maïs et pommes de terre ont été les plus affectés par la sécheresse","France: corn and potatoes most affected by drought","Sans auxiliaire ni article."],
+["Fluidité","Le rapport présente plusieurs recommandations. Le rapport souligne également et met en évidence des difficultés importantes.","The report makes several recommendations. It also highlights significant challenges.","Délestage + reprise par it."],
+["Fluidité","L'entreprise entend poursuivre son développement futur sur les marchés asiatiques.","The company intends to continue expanding in Asian markets.","Délestage."],
+["Fluidité","Le produit est fabriqué en France, il est exporté dans plus de 30 pays et il respecte les normes européennes.","Manufactured in France, the product is exported to more than 30 countries and complies with European standards.","Participe passé en tête, coordination."],
+["Campanile","Les hôtels doivent respecter douze critères environnementaux et sociaux, répartis en trois piliers.","Hotels must comply with twelve social and environmental criteria, organised into three pillars.","Must (inanimé) ; criteria ; comply with."],
+["Campanile","Le groupe s'est fixé un objectif ambitieux : vérifier 100 % de son réseau d'ici fin 2025.","The group has set itself an ambitious goal: check 100% of its network by the end of 2025.","100% collé ; by the end of 2025."],
+["Campanile","Tous nos clients peuvent choisir la fréquence de lavage de leurs draps.","All our guests can choose how often their bed sheets are washed.","Transposition nom → proposition ; guests."],
+["Campanile","Suppression des bouteilles d'eau en plastique dans 100 % de nos espaces de vie.","Removal of plastic water bottles in 100% of our guest areas.","100% ; removal."],
+["Vocabulaire","Le bien-être animal doit être garanti grâce à des mécanismes de vérification robustes.","Animal welfare must be guaranteed through robust verification mechanisms.","Grâce à (formel) → through ; welfare, pas wellbeing."],
+["Vocabulaire","Notre engagement durable passe par des produits issus de l'agriculture biologique.","Our sustainability commitment relies on organic farming products.","sustainability commitment ; organic."],
+["Vocabulaire","Ces incendies sont à l'origine de nombreux dégâts environnementaux.","These fires are causing extensive environmental damage.","cause, pas at the origin of ; damage indénombrable."]
+];
+
+/* ---------- PIÈGES ---------- */
+const P=[
+["For / since","for + durée (for 5 years) ; since + point de départ (since 2010), avec le present perfect."],
+["Prétérit + moment passé","I went to London yesterday. Jamais de present perfect avec yesterday, last year, in 2001."],
+["-s à la 3e personne","He works in a bank."],
+["Modal + base verbale","they can come ; they should have told us. Jamais can to."],
+["Passif","be + participe passé : I was told to leave."],
+["Génitif ou nom composé","'s pour personnes et pays (America's recovery) ; nom composé pour l'abstrait (unemployment rate)."],
+["THE","Seulement pour un élément précis. Unemployment is an important issue."],
+["Adjectifs invariables","a thousand big white dogs. Pas de -s aux adjectifs."],
+["Nombres vagues","hundreds of people, mais ten million dollars."],
+["Majuscules","Tuesday, 10 March, the Chinese, English."],
+["Pas d'espace avant % : ; ! ?","25%, What does it mean? Une faute de ponctuation du cours coûte -4."],
+["Virgule entre deux phrases","Interdit : point ou point-virgule. It is late; let's go."],
+["Indénombrables","information, advice, data, waste, produce, damage : jamais de -s."],
+["Faux-ami (-3)","durable / sustainable, engagement / commitment, biological / organic, offer / offering."]
+];
+
+/* ---------- PROGRAMME ---------- */
+const PLAN=[
+{t:"Les bases",c:["Civi : leçons 1 et 2 (New Deal, WW2)","Traduction : barème, grammar killers, séances 2 et 3","Cartes : vocabulaire Astérix et Deezer","QCM civi leçons 1-2"]},
+{t:"Guerre froide et présent",c:["Civi : leçons 3 et 4 (Truman, Eisenhower)","Traduction : séance 4 (présent, for/since) et séance 5 (relatives)","Traduire : thèmes Présent et Relatives","QCM traduction (10 questions)"]},
+{t:"Les années 60-70",c:["Civi : leçons 5, 6, 7 et 7 bis","Traduction : séance 6 (shall/must), séance 8 (morphologie)","Cartes : vocabulaire Perrier, Picture, Richemont","QCM civi leçons 5-8"]},
+{t:"De Reagan à aujourd'hui",c:["Civi : leçons 8 à 12","Traduction : séances 9, 10, 11 et faux amis","Cartes : Vinci, OpenAI, Eurodéputés, Campanile","Traduire : thème Campanile"]},
+{t:"Examen blanc",c:["QCM « examen blanc » traduction, chronomètre 15 min","QCM toutes leçons de civi","Revoir uniquement les cartes ratées","Relire la page Pièges à -4"]}
+];
+
+/* ---------- ÉTAT ---------- */
+const KEY="coachExam1";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+st.box=st.box||{};st.done=st.done||{};st.q=st.q||{};st.tr=st.tr||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const lname=id=>{const l=L.find(x=>x.id===id);return "L"+(id===8?"7bis":id>8?id-1:id)+" · "+l.t};
+
+/* ---------- COMPTE À REBOURS ---------- */
+const localISO=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parseLocal=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+function defaultDate(){const d=new Date();const add=(5-d.getDay()+7)%7||7;d.setDate(d.getDate()+(d.getDay()===5?0:add));return localISO(d)}
+const ex=$("#exdate");ex.value=st.exam||defaultDate();
+function daysLeft(){const t=new Date();t.setHours(0,0,0,0);return Math.round((parseLocal(ex.value)-t)/864e5)}
+function planIndex(){const n=daysLeft();return Math.max(0,Math.min(PLAN.length-1,PLAN.length-Math.max(n,1)))}
+function renderTop(){
+ const n=daysLeft();
+ $("#dleft").textContent=Math.max(n,0);
+ $("#dlabel").textContent=n===1?"jour avant l'examen":n<=0?"C'est le jour J":"jours avant l'examen";
+ $("#dsub").textContent=n<=0?"Relis les pièges, respire, et ne laisse aucun blanc.":"Examen le "+parseLocal(ex.value).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+ const i=planIndex(),p=PLAN[i];
+ const item=c=>{const k=c.indexOf(" : ");return k>0?"<li><b>"+c.slice(0,k)+"</b>"+c.slice(k+3)+"</li>":"<li>"+c+"</li>"};
+ $("#mission").innerHTML='<div class="tag"><span>Aujourd\'hui</span><b>'+(i+1)+'/'+PLAN.length+'</b></div><div class="body"><h3>'+p.t+'</h3><ul>'+p.c.map(item).join("")+'</ul><div class="row"><a href="#fiches"><button>Ouvrir les fiches</button></a><a href="#qcm"><button class="red">Faire un QCM</button></a><a href="#cartes"><button class="alt">Cartes mémoire</button></a></div></div>';
+ $("#dots").innerHTML=PLAN.map((_,j)=>'<i class="'+(st.done[j]?"on":j===i?"cur":"")+'"></i>').join("");
+ $("#days").innerHTML=PLAN.map((p,j)=>{
+  const d=parseLocal(ex.value);d.setDate(d.getDate()-(PLAN.length-j));
+  return '<li class="day'+(j===i?" now":"")+(st.done[j]?" done":"")+'" data-n="'+(j+1)+'"><div class="in"><div><span class="when">'+d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+(j===i?" · aujourd'hui":"")+'</span><h3>'+p.t+'</h3><ul>'+p.c.map(c=>"<li>"+c+"</li>").join("")+'</ul></div><label><input type="checkbox" data-d="'+j+'"'+(st.done[j]?" checked":"")+'> Fait</label></div></li>'}).join("");
+ renderStats();
+}
+ex.addEventListener("change",()=>{st.exam=ex.value;save();renderTop()});
+$("#days").addEventListener("change",e=>{const d=e.target.dataset.d;if(d==null)return;st.done[d]=e.target.checked;save();renderTop()});
+$("#reset").addEventListener("click",()=>{const b=$("#reset");if(b.dataset.c){st={box:{},done:{},q:{},tr:{},exam:ex.value};save();renderTop();b.textContent="Remettre ma progression à zéro";delete b.dataset.c;$("#resetmsg").textContent="Progression effacée."}else{b.dataset.c=1;b.textContent="Confirmer l'effacement";$("#resetmsg").textContent="Clique encore pour confirmer."}});
+
+/* ---------- STATS ---------- */
+function bar(label,v,max,sub){const p=max?Math.round(v/max*100):0;return '<div><span class="mut">'+label+'</span><b>'+p+'%</b><span class="mut" style="font-size:13px">'+sub+'</span><div class="bar"><i style="width:'+p+'%"></i></div></div>'}
+function renderStats(){
+ const known=pre=>Object.entries(st.box).filter(([k,v])=>k.startsWith(pre)&&v>=2).length;
+ const kc=known("c"),kv=known("v");
+ $("#st-cards").innerHTML='<div class="kpi">'+bar("Civi",kc,CC.length,kc+" / "+CC.length)+bar("Vocabulaire",kv,V.length,kv+" / "+V.length)+'</div><p class="mut" style="margin:0;font-size:14px">Une carte est maîtrisée après deux bonnes réponses de suite.</p>';
+ const r=k=>{const x=st.q[k]||[0,0];return [x[0],x[1]]};
+ const a=r("civ"),b=r("trad");
+ $("#st-qcm").innerHTML='<div class="kpi">'+bar("Civi",a[0],a[1],a[0]+" / "+a[1])+bar("Traduction",b[0],b[1],b[0]+" / "+b[1])+'</div><p class="mut" style="margin:0;font-size:14px">'+(a[1]+b[1])+' réponses données en tout.</p>';
+}
+
+/* ---------- FICHES ---------- */
+const FT=[{k:"civ",n:"Civi US"},{k:"dates",n:"Frise des dates"},{k:"trad",n:"Traduction"},{k:"vocab",n:"Lexique des TD"}];
+let ft="civ";
+function renderFiches(){
+ $("#ftabs").innerHTML=FT.map(t=>'<button aria-pressed="'+(t.k===ft)+'" data-f="'+t.k+'">'+t.n+'</button>').join("");
+ let h="";
+ const ln=id=>id===8?"7b":id>8?id-1:id;
+ const fh=(n,t,y)=>'<div class="fh"><span class="num">'+n+'</span><div><h3>'+t+'</h3>'+(y?'<span class="yr">'+y+'</span>':'')+'</div></div>';
+ if(ft==="civ")h='<div class="fgrid">'+L.map(l=>'<div class="fiche">'+fh("L"+ln(l.id),l.t,l.y)+'<ul>'+l.k.map(x=>"<li>"+x+"</li>").join("")+'</ul></div>').join("")+'</div>';
+ if(ft==="dates")h='<div class="fgrid">'+L.map(l=>'<div class="fiche">'+fh("L"+ln(l.id),l.t,l.y)+'<div class="tl">'+l.d.map(d=>"<b>"+d[0]+"</b><span>"+d[1]+"</span>").join("")+'</div></div>').join("")+'</div>';
+ if(ft==="trad")h='<div class="fgrid">'+T.map((t,j)=>{const m=t.t.match(/^Séance (\d+) · (.*)$/);return '<div class="fiche tr">'+fh(m?"S"+m[1]:"★",m?m[2]:t.t,m?"Séance "+m[1]:"")+'<ul>'+t.k.map(x=>"<li>"+esc(x)+"</li>").join("")+'</ul></div>'}).join("")+'</div>';
+ if(ft==="vocab")h='<input id="vsearch" placeholder="Chercher un mot…" style="width:100%;margin-bottom:12px"><div class="scroll"><table class="stack"><thead><tr><th>Français</th><th>Anglais</th><th>Texte</th></tr></thead><tbody id="vrows"></tbody></table></div>';
+ $("#fbody").innerHTML=h;
+ if(ft==="vocab"){const f=()=>{const q=$("#vsearch").value.toLowerCase();$("#vrows").innerHTML=V.filter(v=>(v.join(" ")).toLowerCase().includes(q)).map(v=>"<tr><td>"+esc(v[0])+"</td><td><b>"+esc(v[1])+"</b></td><td>"+esc(v[2])+"</td></tr>").join("")};$("#vsearch").addEventListener("input",f);f()}
+}
+$("#ftabs").addEventListener("click",e=>{const f=e.target.dataset.f;if(f){ft=f;renderFiches()}});
+
+/* ---------- CARTES ---------- */
+const decks=[{k:"all-c",n:"Civi : toutes les leçons"}].concat(L.map(l=>({k:"c"+l.id,n:"Civi : "+lname(l.id)})),[{k:"all-v",n:"Vocabulaire : tous les textes"}],[...new Set(V.map(v=>v[2]))].map(t=>({k:"v:"+t,n:"Vocabulaire : "+t})),[{k:"miss",n:"Seulement mes cartes ratées"}]);
+$("#cdeck").innerHTML=decks.map(d=>'<option value="'+esc(d.k)+'">'+esc(d.n)+'</option>').join("");
+const allCards=()=>CC.map((c,i)=>({id:"c"+i,l:c[0],q:c[1],a:c[2],tag:lname(c[0])})).concat(V.map((v,i)=>({id:"v"+i,t:v[2],q:v[0],a:v[1],tag:"Vocabulaire · "+v[2]})));
+let cur=null,shown=false;
+function pool(){const k=$("#cdeck").value,A=allCards();
+ if(k==="all-c")return A.filter(c=>c.id[0]==="c");
+ if(k==="all-v")return A.filter(c=>c.id[0]==="v");
+ if(k==="miss")return A.filter(c=>st.box[c.id]===0);
+ if(k.startsWith("v:"))return A.filter(c=>c.t===k.slice(2));
+ return A.filter(c=>c.id[0]==="c"&&"c"+c.l===k)}
+function nextCard(){
+ const p=pool();shown=false;
+ if(!p.length){cur=null;$("#card").innerHTML='<div class="q">Aucune carte ici</div><small>Pas encore de carte ratée : bravo, ou commence par un autre paquet.</small>';$("#cinfo").textContent="";return}
+ const w=p.map(c=>{const b=st.box[c.id];return b==null?3:b===0?5:b===1?3:1});
+ let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while((r-=w[i])>0)i++;
+ if(cur&&p.length>1&&p[i].id===cur.id)i=(i+1)%p.length;
+ cur=p[i];
+ const m=p.filter(c=>(st.box[c.id]||0)>=2).length;
+ $("#cinfo").textContent=m+" / "+p.length+" maîtrisées dans ce paquet";
+ drawCard();
+}
+function drawCard(){$("#card").innerHTML='<small class="chip">'+esc(cur.tag)+'</small><div class="q">'+esc(cur.q)+'</div>'+(shown?'<div class="a">'+esc(cur.a)+'</div>':'<small>Clique ou appuie sur Espace pour retourner</small>')}
+const flip=()=>{if(cur){shown=!shown;drawCard()}};
+$("#card").addEventListener("click",flip);
+$("#card").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}});
+const grade=ok=>{if(!cur)return;const b=st.box[cur.id]||0;st.box[cur.id]=ok?Math.min(b+1,3):0;save();nextCard()};
+$("#cyes").addEventListener("click",()=>grade(true));
+$("#cno").addEventListener("click",()=>grade(false));
+$("#cdeck").addEventListener("change",()=>{cur=null;nextCard()});
+
+/* ---------- QCM ---------- */
+const qsets=[{k:"civ",n:"Civi : toutes les leçons"}].concat(L.map(l=>({k:"civ"+l.id,n:"Civi : "+lname(l.id)})),[{k:"exam",n:"Traduction : l'examen blanc (10 questions officielles)"},{k:"trad",n:"Traduction : toutes les questions"},{k:"wrong",n:"Mes erreurs (toutes matières)"}]);
+$("#qset").innerHTML=qsets.map(q=>'<option value="'+q.k+'">'+esc(q.n)+'</option>').join("");
+const allQ=()=>QC.map((q,i)=>({id:"qc"+i,s:"civ",l:q[0],q:q[1],o:q[2],a:q[3],e:q[4],tag:lname(q[0])})).concat(QT.map((q,i)=>({id:"qt"+i,s:"trad",q:q[0],o:q[1],a:q[2],e:q[3],tag:i<10?"Examen blanc · question "+(i+1):"Traduction"})));
+let run=null;
+function startQ(){
+ const k=$("#qset").value,A=allQ();let p;
+ if(k==="civ")p=A.filter(q=>q.s==="civ");
+ else if(k==="exam")p=A.filter(q=>q.id.startsWith("qt")&&+q.id.slice(2)<10);
+ else if(k==="trad")p=A.filter(q=>q.s==="trad");
+ else if(k==="wrong")p=A.filter(q=>st.tr[q.id]);
+ else p=A.filter(q=>q.s==="civ"&&"civ"+q.l===k);
+ if(!p.length){$("#qbody").innerHTML='<p class="box">Aucune question ici pour l\'instant.</p>';return}
+ run={list:k==="exam"?p:shuffle(p).slice(0,10),i:0,ok:0};showQ();
+}
+function showQ(){
+ const q=run.list[run.i];
+ $("#qbody").innerHTML='<p class="mut" style="margin:0">Question '+(run.i+1)+' / '+run.list.length+' · '+esc(q.tag)+'</p><div class="qprog"><i style="width:'+((run.i)/run.list.length*100)+'%"></i></div><h3>'+esc(q.q)+'</h3><div class="opts">'+q.o.map((o,j)=>'<button data-o="'+j+'">'+String.fromCharCode(97+j)+') '+esc(o)+'</button>').join("")+'</div><div id="qfb"></div>';
+}
+$("#qbody").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b||!run)return;
+ if(b.dataset.next!=null){run.i++;run.i<run.list.length?showQ():endQ();return}
+ if(b.dataset.o==null||b.disabled)return;
+ const q=run.list[run.i],j=+b.dataset.o,ok=j===q.a;
+ document.querySelectorAll(".opts button").forEach((x,n)=>{x.disabled=true;if(n===q.a)x.classList.add("good");else if(n===j)x.classList.add("bad")});
+ const s=st.q[q.s]||[0,0];st.q[q.s]=[s[0]+(ok?1:0),s[1]+1];
+ if(ok){run.ok++;delete st.tr[q.id]}else st.tr[q.id]=1;save();
+ $("#qfb").innerHTML='<p class="expl"><b>'+(ok?"Juste.":"Raté.")+'</b> '+esc(q.e)+'</p><button data-next="1">'+(run.i+1<run.list.length?"Question suivante":"Voir mon score")+'</button>';
+});
+function endQ(){
+ const n=run.list.length,s=run.ok,note=(s/n*20).toFixed(1).replace(".",",");
+ $("#qbody").innerHTML='<div class="box score"><b>'+note+'</b><p class="mut" style="margin:4px 0 14px">sur 20 · '+s+' bonnes réponses sur '+n+'</p><p>'+(s/n>=.8?"Très solide. Passe à un autre thème.":s/n>=.5?"Correct. Refais le thème « Mes erreurs » pour corriger les trous.":"Relis la fiche correspondante, puis recommence.")+'</p><div class="row"><button id="qagain">Recommencer</button><a href="#fiches"><button class="alt">Revoir les fiches</button></a></div></div>';
+ $("#qagain").addEventListener("click",startQ);run=null;renderStats();
+}
+$("#qstart").addEventListener("click",startQ);
+
+/* ---------- TRADUIRE ---------- */
+const tsets=["Tous"].concat([...new Set(S.map(s=>s[0]))]);
+$("#tset").innerHTML=tsets.map(t=>'<option>'+esc(t)+'</option>').join("");
+let ti=0,tl=[];
+function tpool(){const k=$("#tset").value;tl=shuffle(S.filter(s=>k==="Tous"||s[0]===k));ti=0;showT()}
+const RULES=[
+[/\d\s+%/,"Espace avant % : en anglais on colle, 25%."],
+[/\s[;:!?]/,"Espace avant ; : ! ou ? : pas d'espace en anglais."],
+[/\b\d{1,3} \d{3}\b/,"Séparateur des milliers : 1,500 (virgule), pas d'espace."],
+[/\b\d+,\d{1,2}\b(?!\d)/,"Décimale avec une virgule ? En anglais, point décimal : 1.5."],
+[/\binformations\b|\badvices\b|\bdatas\b|\bproduces\b|\bwastes\b/i,"Indénombrable : information, advice, data, produce, waste sans -s."],
+[/\bsince\s+(\d+|two|three|four|five|six|ten|several|many)\s+(years?|months?|weeks?|days?|hours?)/i,"Since + durée : il faut for (for 10 years)."],
+[/\bfor\s+(19|20)\d\d\b/i,"For + année : il faut since (since 2010)."],
+[/\bthanks to\b/i,"Thanks to est trop familier dans un texte formel : through, by means of."],
+[/\bat the origin of\b/i,"Calque de « être à l'origine de » : cause, lead to, trigger."],
+[/\bdurable\b/i,"Faux-ami probable : écologiquement durable = sustainable."],
+[/\bengagement\b/i,"Faux-ami : un engagement (promesse) = commitment."],
+[/\bbiological (farming|agriculture|eggs|products)\b/i,"Bio = organic (organic farming)."],
+[/\b(can|must|should|will|would|could|may|might)\s+to\s/i,"Modal + base verbale, sans to."],
+[/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|june|july|august|september|october|november|december|french|english|american|european)\b/,"Majuscule aux jours, mois, nationalités et langues."],
+[/\b(millions|thousands|hundreds)\s+(dollars|euros|people|inhabitants)\b/i,"Après un nombre précis : million, thousand sans -s ; sinon hundreds OF people."],
+[/,\s*that\b/i,"Jamais that après une virgule : who ou which."],
+[/\bdeclared\b/i,"Declared est trop solennel pour citer : said, stated."],
+[/\b(\w+)s-old\b|\byears-old\b|\bpages book\b/i,"Nombre + nom en adjectif : a three-year-old child, a 150-page book."],
+[/\bshall\b/i,"Shall : seulement avec un sujet animé (American rule), jamais avec la règle ABC."]
+];
+function showT(){
+ if(!tl.length){$("#tbody").innerHTML="";return}
+ const s=tl[ti];
+ $("#tinfo").textContent="Phrase "+(ti+1)+" / "+tl.length;
+ $("#tbody").innerHTML='<span class="pill">'+esc(s[0])+'</span><p class="fr">'+esc(s[1])+'</p><textarea id="tin" placeholder="Ta traduction en anglais…" aria-label="Ta traduction"></textarea><div class="row" style="margin-top:10px"><button id="tchk">Relire</button><button class="alt" id="tnext">Phrase suivante</button></div><div id="tout"></div>';
+ $("#tchk").addEventListener("click",checkT);
+ $("#tnext").addEventListener("click",()=>{ti=(ti+1)%tl.length;showT()});
+}
+function checkT(){
+ const s=tl[ti],v=$("#tin").value.trim();
+ const hits=v?RULES.filter(r=>r[0].test(v)).map(r=>r[1]):[];
+ $("#tout").innerHTML=(v?'<h3 style="margin-top:16px">Relecteur Mossop</h3><ul class="lint">'+(hits.length?hits.map(h=>"<li>"+esc(h)+"</li>").join(""):'<li class="fine">Aucun piège classique détecté. Compare maintenant le sens et les choix de mots.</li>')+'</ul>':'<p class="mut">Écris d\'abord ta traduction : une omission coûte -4.</p>')+'<h3>Traduction modèle</h3><div class="model"><b>'+esc(s[2])+'</b><p class="mut" style="margin:.4em 0 0">Point du cours : '+esc(s[3])+'</p></div>';
+}
+$("#tset").addEventListener("change",tpool);
+
+/* ---------- PIÈGES ---------- */
+$("#pbody").innerHTML=P.map(p=>'<div class="trap"><span class="m">'+(/Faux-ami/.test(p[0])?"-3":"-4")+'</span><h3>'+esc(p[0])+'</h3><p style="margin:0">'+esc(p[1])+'</p></div>').join("")+'<div class="trap civ"><h3>Civi : les confusions classiques</h3><p style="margin:0">Civil Rights Act 1964 (discriminations, lieux publics) ≠ Voting Rights Act 1965 (droit de vote). Truman Doctrine (1947) ≠ containment (Kennan, l\'idée). Korematsu (1944) valide l\'internement ; Brown (1954) renverse Plessy (1896). War Powers Resolution (1973) répond au Gulf of Tonkin (1964). Taft-Hartley et McCarran : passés malgré le veto de Truman.</p></div>';
+
+/* ---------- NAVIGATION ---------- */
+const views=["accueil","fiches","cartes","qcm","traduire","pieges"];
+function route(){
+ const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"accueil";
+ views.forEach(x=>{$("#v-"+x).hidden=x!==v});
+ document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v));
+ $("#hero").style.display=v==="accueil"?"":"none";
+ const ca=$("#nav a[aria-current]"),nv=$("#nav");if(ca)nv.scrollLeft=ca.offsetLeft-nv.clientWidth/2+ca.offsetWidth/2;
+ if(v==="fiches")renderFiches();
+ if(v==="cartes"&&!cur)nextCard();
+ if(v==="traduire"&&!tl.length)tpool();
+ if(v==="accueil")renderTop();
+}
+window.addEventListener("hashchange",()=>{route();scrollTo(0,0)});
+renderTop();route();
+}
+</script>
+</body>
+</html>
